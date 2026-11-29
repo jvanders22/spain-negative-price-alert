@@ -5,90 +5,90 @@
   "timezone": "Europe/Madrid",
   "attribution": "Prices: OMIE (omie.es), day-ahead market, Spain zone. Wholesale prices, not your retail bill.",
   "week": {
-    "start": "2026-11-16",
-    "end": "2026-11-22",
-    "label": "Mon 16 Nov – Sun 22 Nov",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "label": "Mon 23 Nov – Sun 29 Nov",
     "dates": [
-      "2026-11-16",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22"
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29"
     ],
     "n_periods": 672,
     "mtu_min": 15
   },
   "zero_or_below": {
-    "n_le0": 63,
-    "n_neg": 29,
+    "n_le0": 0,
+    "n_neg": 0,
     "n_periods": 672,
-    "days_with_le0": 3,
+    "days_with_le0": 0,
     "days": 7,
     "by_day": [
       {
-        "date": "2026-11-16",
+        "date": "2026-11-23",
         "weekday": "Mon",
         "n_periods": 96,
         "n_le0": 0,
         "n_neg": 0
       },
       {
-        "date": "2026-11-17",
+        "date": "2026-11-24",
         "weekday": "Tue",
         "n_periods": 96,
         "n_le0": 0,
         "n_neg": 0
       },
       {
-        "date": "2026-11-18",
+        "date": "2026-11-25",
         "weekday": "Wed",
         "n_periods": 96,
-        "n_le0": 14,
+        "n_le0": 0,
         "n_neg": 0
       },
       {
-        "date": "2026-11-19",
+        "date": "2026-11-26",
         "weekday": "Thu",
         "n_periods": 96,
-        "n_le0": 24,
-        "n_neg": 16
+        "n_le0": 0,
+        "n_neg": 0
       },
       {
-        "date": "2026-11-20",
+        "date": "2026-11-27",
         "weekday": "Fri",
         "n_periods": 96,
         "n_le0": 0,
         "n_neg": 0
       },
       {
-        "date": "2026-11-21",
+        "date": "2026-11-28",
         "weekday": "Sat",
         "n_periods": 96,
         "n_le0": 0,
         "n_neg": 0
       },
       {
-        "date": "2026-11-22",
+        "date": "2026-11-29",
         "weekday": "Sun",
         "n_periods": 96,
-        "n_le0": 25,
-        "n_neg": 13
+        "n_le0": 0,
+        "n_neg": 0
       }
     ]
   },
   "lowest": {
-    "price": -0.3,
-    "date": "2026-11-19",
-    "weekday": "Thu",
-    "time": "12:15",
-    "n_periods_at_min": 3
+    "price": 5.83,
+    "date": "2026-11-25",
+    "weekday": "Wed",
+    "time": "11:00",
+    "n_periods_at_min": 14
   },
   "midday_evening": {
-    "midday_mean": 70.55,
-    "evening_mean": 163.35,
-    "spread": 92.79,
+    "midday_mean": 165.58,
+    "evening_mean": 243.65,
+    "spread": 78.07,
     "definition": "Mean price of all periods of the week starting 10:00–17:59 (midday) and 19:00–22:59 (evening), Europe/Madrid; spread = evening − midday, computed from the unrounded means and then rounded."
   },
   "cheapest_3h": {
@@ -98,12 +98,12 @@
       "label": "estimate",
       "tariff": "2.0TD",
       "available": true,
-      "date": "2026-11-22",
-      "weekday": "Sun",
-      "start": "10:15",
-      "end": "13:15",
-      "estimate_eur_kwh": 0.058029,
-      "omie_eur_mwh": -0.13,
+      "date": "2026-11-25",
+      "weekday": "Wed",
+      "start": "03:30",
+      "end": "06:30",
+      "estimate_eur_kwh": 0.147452,
+      "omie_eur_mwh": 60.48,
       "periods": [
         "P3"
       ],
@@ -121,75 +121,75 @@
       }
     },
     "wholesale": {
-      "date": "2026-11-19",
-      "weekday": "Thu",
+      "date": "2026-11-25",
+      "weekday": "Wed",
       "start": "11:00",
       "end": "14:00",
-      "omie_eur_mwh": -0.16
+      "omie_eur_mwh": 5.83
     }
   },
   "zero_days_ytd": {
-    "as_of": "2026-11-22",
+    "as_of": "2026-11-29",
     "year": 2026,
     "ytd_zero_days": 159,
     "prev_year": 2025,
-    "prev_year_as_of": "2025-11-22",
-    "ytd_zero_days_prev_year": 118
+    "prev_year_as_of": "2025-11-29",
+    "ytd_zero_days_prev_year": 119
   },
   "week_over_week": {
-    "previous_week_ending": "2026-11-15",
-    "n_le0_prev": 0,
-    "n_le0_change": 63,
-    "n_neg_prev": 0,
-    "n_neg_change": 29,
-    "days_with_le0_prev": 0,
-    "days_with_le0_change": 3,
-    "spread_prev": 95.78,
-    "spread_change": -2.99
+    "previous_week_ending": "2026-11-22",
+    "n_le0_prev": 63,
+    "n_le0_change": -63,
+    "n_neg_prev": 29,
+    "n_neg_change": -29,
+    "days_with_le0_prev": 3,
+    "days_with_le0_change": -3,
+    "spread_prev": 92.79,
+    "spread_change": -14.72
   },
   "sources": {
     "omie": [
       {
-        "date": "2026-11-16",
-        "file": "marginalpdbc_20261116.1",
+        "date": "2026-11-23",
+        "file": "marginalpdbc_20261123.1",
         "version": 1,
-        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261116.1"
+        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261123.1"
       },
       {
-        "date": "2026-11-17",
-        "file": "marginalpdbc_20261117.1",
+        "date": "2026-11-24",
+        "file": "marginalpdbc_20261124.1",
         "version": 1,
-        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261117.1"
+        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261124.1"
       },
       {
-        "date": "2026-11-18",
-        "file": "marginalpdbc_20261118.1",
+        "date": "2026-11-25",
+        "file": "marginalpdbc_20261125.1",
         "version": 1,
-        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261118.1"
+        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261125.1"
       },
       {
-        "date": "2026-11-19",
-        "file": "marginalpdbc_20261119.1",
+        "date": "2026-11-26",
+        "file": "marginalpdbc_20261126.1",
         "version": 1,
-        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261119.1"
+        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261126.1"
       },
       {
-        "date": "2026-11-20",
-        "file": "marginalpdbc_20261120.1",
+        "date": "2026-11-27",
+        "file": "marginalpdbc_20261127.1",
         "version": 1,
-        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261120.1"
+        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261127.1"
       },
       {
-        "date": "2026-11-21",
-        "file": "marginalpdbc_20261121.1",
+        "date": "2026-11-28",
+        "file": "marginalpdbc_20261128.1",
         "version": 1,
-        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261121.1"
+        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261128.1"
       },
       {
-        "date": "2026-11-22",
-        "file": "marginalpdbc_20261122.1",
+        "date": "2026-11-29",
+        "file": "marginalpdbc_20261129.1",
         "version": 1,
-        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261122.1"
+        "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261129.1"
       }
     ],
     "tariffs": {
@@ -227,5 +227,5 @@
       }
     }
   },
-  "chart": "weekly/2026-11-22.png"
+  "chart": "weekly/2026-11-29.png"
 }
