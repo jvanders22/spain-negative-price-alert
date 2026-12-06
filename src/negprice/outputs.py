@@ -12,8 +12,10 @@ import datetime as dt
 import html
 import json
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from email.utils import format_datetime
 from pathlib import Path
+from statistics import median
 from xml.sax.saxutils import escape
 
 import matplotlib
@@ -203,7 +205,29 @@ def _weekly_section(w: dict) -> str:
 <a href="weekly/{end}.png">{end}.png</a>).</p>"""
 
 
-def index_html(s: dict, recent: list[dict], estimate_section: str = "", weekly_section: str = "") -> str:
+def price_benchmark(s: dict, daily: pd.DataFrame) -> str:
+    """Compare like-for-like wholesale 3 h windows, with no future data."""
+    day = dt.date.fromisoformat(s["date"])
+    same_weekdays = {(day - dt.timedelta(weeks=i)).isoformat() for i in range(1, 9)}
+    peers = daily.loc[
+        daily["date"].isin(same_weekdays) & daily["mtu_min"].eq(s["mtu_min"]),
+        "cheapest_3h_mean",
+    ].dropna()
+    if len(peers) < 4:
+        return ""
+    typical = median(Decimal(str(value)) for value in peers)
+    typical = typical.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    actual = Decimal(str(s["cheapest_3h"]["mean"]))
+    return (
+        '<p class="note"><strong>How cheap is that?</strong> The cheapest 3 hours average '
+        f"{actual:.2f} €/MWh vs a median of {typical:.2f} €/MWh "
+        f"for the same weekday ({len(peers)} comparable days in the prior 8 weeks).</p>"
+    )
+
+
+def index_html(
+    s: dict, recent: list[dict], estimate_section: str = "", weekly_section: str = "", benchmark: str = ""
+) -> str:
     e = html.escape
     c = s["cheapest_3h"]
     rows = [
@@ -265,6 +289,7 @@ footer {{ margin-top: 2rem; font-size: .85rem; color: #52514e; }}
 <table>
 {table}
 </table>
+{benchmark}
 {weekly_section}
 {estimate_section}
 <h2>Last {len(recent)} days</h2>
@@ -316,8 +341,10 @@ def complete(root: Path, day: dt.date) -> bool:
     return all(p.exists() for p in need)
 
 
-def _write_index(root: Path, latest: dict, recent: list[dict], est: dict | None) -> None:
-    page = index_html(latest, recent, retail_site.index_section(est), weekly_section(root))
+def _write_index(root: Path, latest: dict, recent: list[dict], est: dict | None, daily: pd.DataFrame) -> None:
+    page = index_html(
+        latest, recent, retail_site.index_section(est), weekly_section(root), price_benchmark(latest, daily)
+    )
     _write_text(Path(root) / "site" / "index.html", page)
 
 
@@ -333,7 +360,7 @@ def build_index(root: Path) -> bool:
     est = retail_site.bundle(root, dates[-1], periods[periods["date"] == dates[-1].isoformat()])
     path = root / "site" / "index.html"
     before = path.read_bytes() if path.exists() else None
-    _write_index(root, recent[-1], recent, est)
+    _write_index(root, recent[-1], recent, est, daily)
     return path.read_bytes() != before
 
 
@@ -352,7 +379,7 @@ def build(root: Path, chart_dates: list[dt.date] = ()) -> dict | None:
     _write_text(site / "feed.xml", feed_xml(recent))
     periods = history.read_periods(root)
     est = retail_site.write(root, dates[-1], periods[periods["date"] == dates[-1].isoformat()])
-    _write_index(root, latest, recent, est)
+    _write_index(root, latest, recent, est, daily)
     calendar_feed.build(root, periods)
     for day in sorted({*chart_dates, dates[-1]}):
         s = latest if day == dates[-1] else summaries(root, [day])[0]
