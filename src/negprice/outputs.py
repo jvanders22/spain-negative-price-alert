@@ -27,7 +27,7 @@ import pandas as pd  # noqa: E402
 from negprice import calendar_feed  # noqa: E402
 from negprice.site_config import goatcounter_tag  # noqa: E402
 
-from . import draft, history, retail_site  # noqa: E402
+from . import draft, history, pulse, retail_site  # noqa: E402
 from . import summary as sm  # noqa: E402
 
 SCHEMA_VERSION = 1
@@ -199,7 +199,7 @@ def _weekly_section(w: dict) -> str:
 (spread {s["spread"]:.2f}).{estimate} Zero-price days in {y["year"]} as of {e(y["as_of"])}:
 {y["ytd_zero_days"]} (same date last year: {y["ytd_zero_days_prev_year"]}).</p>
 <a href="weekly/{end}.png"><img src="weekly/latest.png" width="540"
-  alt="Weekly summary chart for the week of {e(w["week"]["label"])}"></a>
+  loading="lazy" alt="Weekly summary chart for the week of {e(w["week"]["label"])}"></a>
 <p class="note">Wholesale day-ahead prices, Monday to Sunday (Europe/Madrid). Data:
 <a href="weekly/latest.json">weekly/latest.json</a> (also <a href="weekly/{end}.json">{end}.json</a>,
 <a href="weekly/{end}.png">{end}.png</a>).</p>"""
@@ -226,7 +226,12 @@ def price_benchmark(s: dict, daily: pd.DataFrame) -> str:
 
 
 def index_html(
-    s: dict, recent: list[dict], estimate_section: str = "", weekly_section: str = "", benchmark: str = ""
+    s: dict,
+    recent: list[dict],
+    periods: pd.DataFrame,
+    estimate_section: str = "",
+    weekly_section: str = "",
+    benchmark: str = "",
 ) -> str:
     e = html.escape
     c = s["cheapest_3h"]
@@ -250,7 +255,9 @@ def index_html(
         f'title="{e(r["date"])}: {r["n_le0"]} of {r["n_periods"]} periods ≤ €0">{int(r["date"][8:])}</span>'
         for r in recent
     )
-    status = "Zero-price day" if s["is_alert"] else "No zero-price periods"
+    date = dt.date.fromisoformat(s["date"])
+    date_label = f"{date:%A}, {date.day} {date:%B %Y}"
+    hero = pulse.render(s, periods)
     weekly_item = (
         '<li><a href="weekly/latest.json">weekly/latest.json</a> — latest Monday–Sunday summary</li>\n'
         if weekly_section
@@ -261,37 +268,38 @@ def index_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spain day-ahead zero-price alert — {e(s["date"])}</title>
+<title>Spain Power Pulse · {e(s["date"])}</title>
+<meta name="description"
+  content="How far Spain’s wholesale power prices moved, and how long the move lasted.">
 <link rel="alternate" type="application/rss+xml" href="feed.xml" title="Daily feed">
-<style>
-body {{ font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem;
-  color: #0b0b0b; background: #fcfcfb; line-height: 1.45; }}
-h1 {{ font-size: 1.4rem; margin-bottom: .2rem; }}
-.status {{ font-size: 1.1rem; color: #52514e; }}
-table {{ border-collapse: collapse; margin: 1rem 0; }}
-th, td {{ text-align: left; padding: .3rem .8rem .3rem 0; border-bottom: 1px solid #e5e4df;
-  vertical-align: top; }}
-th {{ font-weight: 600; color: #52514e; }}
-img {{ max-width: 100%; height: auto; }}
-.strip {{ display: flex; flex-wrap: wrap; gap: 2px; }}
-.cell {{ width: 1.8rem; height: 1.8rem; display: inline-flex; align-items: center; justify-content: center;
-  font-size: .7rem; border-radius: 4px; color: #0b0b0b; }}
-footer {{ margin-top: 2rem; font-size: .85rem; color: #52514e; }}
-.note {{ font-size: .85rem; color: #52514e; }}
-</style>
+<link rel="stylesheet" href="pulse.css">
+<link rel="icon" href="pulse.svg" type="image/svg+xml">
 {goatcounter_tag()}</head>
 <body>
-<h1>Spain day-ahead power: {e(s["weekday"])} {e(s["date"])}</h1>
-<p class="status">{status}. Wholesale OMIE prices, Spain zone,
-{s["mtu_min"]}-minute periods (Europe/Madrid).</p>
-<img src="charts/latest.png"
-  alt="Bar chart of {e(s["date"])} day-ahead prices; {s["n_le0"]} periods at or below zero">
+<header class="masthead">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M2 13h5l3-7 4 12 3-5h5"/></svg>
+  </span>Spain Power Pulse</div>
+  <a href="#market-details">Explore the data</a>
+</header>
+<main>
+<section class="hero" aria-label="Daily briefing">
+<p class="dateline"><time datetime="{e(s["date"])}">{date_label}</time> <span>·</span> OMIE wholesale</p>
+{hero}
+</section>
+<details id="explore" class="explore">
+<summary>Explore the data</summary>
+<div class="deep-content">
+<h2 id="market-details">Daily market details</h2>
+<p class="note">Day-ahead prices for Spain, in {s["mtu_min"]}-minute periods. Local time: Europe/Madrid.</p>
+<p class="note">The daily swing is the highest price minus the lowest. The two-hour spread is the greatest
+difference between an earlier and a later, non-overlapping two-hour average. It does not account
+for battery efficiency, fees or wear, and is not a forecast or a realised profit.</p>
 <table>
 {table}
 </table>
 {benchmark}
 {weekly_section}
-{estimate_section}
 <h2>Last {len(recent)} days</h2>
 <p>Each cell is a delivery day, shaded by the number of periods at or below €0 (grey = none).</p>
 <div class="strip">
@@ -301,11 +309,18 @@ footer {{ margin-top: 2rem; font-size: .85rem; color: #52514e; }}
 <ul>
 <li><a href="latest.json">latest.json</a> — latest day summary (schema_version {SCHEMA_VERSION})</li>
 <li><a href="feed.xml">feed.xml</a> — RSS, one item per day</li>
-<li><a href="calendar/">calendar/</a> — free-power hours as a calendar you can subscribe to</li>
+<li><a href="calendar/">calendar/</a> — zero and low wholesale price alerts</li>
 <li><a href="estimate/latest.json">estimate/latest.json</a> — retail price estimate for the latest day</li>
 {weekly_item}<li>Full history (CSV): <a href="{REPO_URL}/tree/main/data/history">data/history</a></li>
+<li><a href="charts/latest.png">Download the original chart (PNG)</a></li>
+<li><a href="wholesale-vs-bill.html">How wholesale prices differ from your bill</a></li>
+<li><a href="https://jvanders22.github.io/spain-battery-payback/">Battery payback calculator</a></li>
 </ul>
-<footer>{e(ATTRIBUTION)} Source file: {e(s["source"]["file"])}. <a href="{REPO_URL}">Code</a>.</footer>
+{estimate_section}
+</div>
+</details>
+</main>
+<footer>{e(ATTRIBUTION)} <a href="{REPO_URL}">Source code and method</a>.</footer>
 </body>
 </html>
 """
@@ -341,9 +356,16 @@ def complete(root: Path, day: dt.date) -> bool:
     return all(p.exists() for p in need)
 
 
-def _write_index(root: Path, latest: dict, recent: list[dict], est: dict | None, daily: pd.DataFrame) -> None:
+def _write_index(
+    root: Path, latest: dict, recent: list[dict], est: dict | None, daily: pd.DataFrame, periods: pd.DataFrame
+) -> None:
     page = index_html(
-        latest, recent, retail_site.index_section(est), weekly_section(root), price_benchmark(latest, daily)
+        latest,
+        recent,
+        periods,
+        retail_site.index_section(est),
+        weekly_section(root),
+        price_benchmark(latest, daily),
     )
     _write_text(Path(root) / "site" / "index.html", page)
 
@@ -360,7 +382,7 @@ def build_index(root: Path) -> bool:
     est = retail_site.bundle(root, dates[-1], periods[periods["date"] == dates[-1].isoformat()])
     path = root / "site" / "index.html"
     before = path.read_bytes() if path.exists() else None
-    _write_index(root, recent[-1], recent, est, daily)
+    _write_index(root, recent[-1], recent, est, daily, periods)
     return path.read_bytes() != before
 
 
@@ -379,7 +401,7 @@ def build(root: Path, chart_dates: list[dt.date] = ()) -> dict | None:
     _write_text(site / "feed.xml", feed_xml(recent))
     periods = history.read_periods(root)
     est = retail_site.write(root, dates[-1], periods[periods["date"] == dates[-1].isoformat()])
-    _write_index(root, latest, recent, est, daily)
+    _write_index(root, latest, recent, est, daily, periods)
     calendar_feed.build(root, periods)
     for day in sorted({*chart_dates, dates[-1]}):
         s = latest if day == dates[-1] else summaries(root, [day])[0]
