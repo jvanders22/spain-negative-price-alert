@@ -279,11 +279,11 @@ def test_bad_pvpc_cache_never_aborts_run_or_rebuild(tmp_path, capsys, damage):
     assert snapshot(tmp_path) == first
 
 
-def test_workflow_routes_evening_crons_to_pvpc_refresh():
+def test_workflow_routes_evening_crons_to_wholesale_and_pvpc_refresh():
     text = (Path(__file__).parents[1] / ".github/workflows/alert.yml").read_text()
     for cron in ("17 19 * * *", "17 20 * * *"):
         assert f'- cron: "{cron}"' in text and f'"$SCHEDULE" = "{cron}"' in text
-    assert "SCHEDULE: ${{ github.event.schedule }}" in text and "negprice pvpc-refresh" in text
+    assert "SCHEDULE: ${{ github.event.schedule }}" in text and "negprice refresh --with-pvpc" in text
     assert "git add data/history data/pvpc site " in text and "site drafts" not in text
     assert "name: x-draft-${{ steps.run.outputs.date }}" in text and "path: drafts/" in text
     assert 'git commit -m "data: PVPC context for $DATE"' in text
@@ -298,8 +298,14 @@ def test_workflow_routes_sunday_crons_and_manual_mode_to_weekly():
     assert "RUN_MODE: ${{ inputs.mode }}" in text and '[ "$RUN_MODE" = "weekly" ]' in text
     weekly = text.split('echo "mode=weekly" >> "$GITHUB_OUTPUT"')[1].split("exit 0")[0]
     assert "args=(weekly)" in weekly and '--week-ending "$DATE"' in weekly and "negprice" in weekly
-    # the evening and afternoon routes are unchanged and come first / last
-    assert text.index("negprice pvpc-refresh") < text.index("args=(weekly)") < text.index("args=(run ")
+    # Preserve evening and weekly routing; the normal path now catches up before manual overrides.
+    assert (
+        text.index("negprice refresh --with-pvpc")
+        < text.index("args=(weekly)")
+        < text.index('if [ -z "$DATE" ]')
+        < text.index("args=(run ")
+    )
+    assert "negprice refresh\n" in text
     assert 'git commit -m "data: weekly summary week ending $DATE"' in text
     assert "name: x-draft-weekly-${{ steps.run.outputs.date }}" in text
     assert text.count("retention-days: 14") == 2 and text.count("path: drafts/") == 2
@@ -316,3 +322,49 @@ def test_drafts_are_gitignored_and_not_in_step_summary(tmp_path, monkeypatch):
     draft_text = (tmp_path / "drafts/2026-10-10.md").read_text().split("```text\n")[1].split("```")[0].strip()
     assert draft_text.splitlines()[0] not in text
     assert "x-draft-2026-10-10" in text
+
+
+def _refresh_state(monkeypatch, now, holes=()):
+    today = dt.date.fromisoformat("2026-10-10")
+    days = {(today + dt.timedelta(days=i)).isoformat() for i in range(-29, 1)}
+    calls, stored, built = [], [], []
+    monkeypatch.setattr(cli, "now_madrid", lambda: dt.datetime.fromisoformat(f"{today}T{now}"))
+    monkeypatch.setattr(cli.history, "read_daily", lambda root: {"date": sorted(days - set(holes))})
+    monkeypatch.setattr(cli, "store", lambda root, day, source: stored.append(day) or {})
+    monkeypatch.setattr(cli, "step_summary", lambda s: "")
+    monkeypatch.setattr(cli, "refresh_pvpc", lambda root, days: [])
+    monkeypatch.setattr(cli.outputs, "build", lambda root, chart_dates: built.extend(chart_dates))
+
+    def fetch(day):
+        calls.append(day.isoformat())
+        if day > today:
+            raise omie.NotPublished("pending")
+        return day, f"source-{day}"
+
+    monkeypatch.setattr(cli, "fetch", fetch)
+    return calls, stored, built
+
+
+def test_refresh_recovers_hole_even_when_today_is_present_and_tomorrow_pending(tmp_path, monkeypatch):
+    calls, stored, built = _refresh_state(monkeypatch, "08:36", holes=["2026-10-09"])
+    assert cli.main(["refresh", "--root", str(tmp_path)]) == 0
+    assert calls == ["2026-10-09", "2026-10-11"]
+    assert stored == built == [dt.date(2026, 10, 9)]
+
+
+@pytest.mark.parametrize("now,code", [("08:36", 0), ("16:17", 1)])
+def test_refresh_current_history_skips_refetch_and_reports_overdue(tmp_path, monkeypatch, now, code):
+    calls, stored, built = _refresh_state(monkeypatch, now)
+    assert cli.main(["refresh", "--root", str(tmp_path)]) == code
+    assert calls == ["2026-10-11"]
+    assert stored == built == []
+
+
+def test_evening_refresh_also_imports_tomorrow(tmp_path, monkeypatch):
+    calls, stored, built = _refresh_state(monkeypatch, "20:17")
+    target = dt.date(2026, 10, 11)
+    monkeypatch.setattr(cli, "fetch", lambda day: (day, f"source-{day}"))
+    monkeypatch.setattr(cli, "refresh_pvpc", lambda root, days: calls.extend(days) or [])
+    assert cli.main(["refresh", "--root", str(tmp_path), "--with-pvpc"]) == 0
+    assert stored == built == [target]
+    assert calls == [target - dt.timedelta(days=1), target]

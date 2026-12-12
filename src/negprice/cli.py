@@ -155,6 +155,45 @@ def refresh_pvpc(root: Path, days: list[dt.date]) -> list[dt.date]:
     return new
 
 
+def cmd_refresh(a: argparse.Namespace) -> int:
+    """Recover recent wholesale gaps, then check tomorrow using the Madrid clock."""
+    root = Path(a.root)
+    now = now_madrid()
+    today = now.date()
+    tomorrow = today + dt.timedelta(days=1)
+    # Include the benchmark window so a late run repairs holes even after newer data landed.
+    dates = set(history.read_daily(root)["date"])
+    added = []
+    summaries = []
+    for offset in range(-29, 2):
+        day = today + dt.timedelta(days=offset)
+        if day.isoformat() in dates:
+            continue
+        try:
+            day_df, source = fetch(day)
+        except omie.NotPublished:
+            if day == tomorrow and now.time() < a.deadline:
+                print(f"{day}: pending before {a.deadline:%H:%M} Madrid")
+                continue
+            raise
+        summaries.append(store(root, day_df, source))
+        added.append(day)
+        dates.add(day.isoformat())
+        print(f"{day}: imported")
+    latest = dt.date.fromisoformat(max(dates))
+    previous = latest - dt.timedelta(days=1)
+    pvpc_changed = refresh_pvpc(root, [previous, latest]) if a.with_pvpc or added else []
+    if added or pvpc_changed:
+        outputs.build(root, chart_dates=added)
+    if added:
+        _gh_append("GITHUB_STEP_SUMMARY", "".join(step_summary(s) for s in summaries))
+    else:
+        _gh_append("GITHUB_OUTPUT", "mode=pvpc\n" if pvpc_changed else "")
+        print(f"Latest market delivery: {latest}; no new wholesale data")
+    _gh_output(bool(added or pvpc_changed), latest)
+    return 0
+
+
 def cmd_pvpc_refresh(a: argparse.Namespace) -> int:
     """Evening job: PVPC for D is published ~20:15 Madrid on D-1, hours after the OMIE run."""
     root = Path(a.root)
@@ -352,6 +391,11 @@ def parser() -> argparse.ArgumentParser:
     r.add_argument("--force", action="store_true", help="reprocess even if already in history")
     r.add_argument("--file", help="read a local marginalpdbc file instead of fetching")
     r.add_argument("--deadline", type=_hhmm, help="Madrid HH:MM after which 'not published' is an error")
+    refresh = add("refresh", cmd_refresh, "recover recent market gaps and fetch tomorrow when published")
+    refresh.add_argument("--deadline", type=_hhmm, default=dt.time(16, 0))
+    refresh.add_argument(
+        "--with-pvpc", action="store_true", help="also retry retail context on an unchanged day"
+    )
     add("pvpc-refresh", cmd_pvpc_refresh, "cache PVPC for the latest stored day (and the day before)")
     w = add("weekly", cmd_weekly, "weekly summary of the latest complete Mon-Sun week (no network)")
     w.add_argument("--week-ending", type=_date, help="Sunday YYYY-MM-DD (default: latest complete week)")

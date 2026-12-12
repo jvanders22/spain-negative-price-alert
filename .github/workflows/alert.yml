@@ -6,7 +6,7 @@ on:
     #   CET  (UTC+1, winter): 12:17, 12:47, 13:47, 15:17 UTC
     #   CEST (UTC+2, summer): 11:17, 11:47, 12:47, 14:17 UTC
     # Union below. Runs that land at other Madrid times early-exit ("already processed" or "pending");
-    # the --deadline 16:00 check makes the 16:17 Madrid run fail loudly if OMIE is still missing.
+    # each wholesale run recovers recent gaps; after 16:00 Madrid missing D+1 fails loudly.
     - cron: "17 11 * * *" # 13:17 CEST
     - cron: "47 11 * * *" # 13:47 CEST
     - cron: "17 12 * * *" # 13:17 CET
@@ -19,7 +19,7 @@ on:
     #   CET  (UTC+1, winter): 20:17 UTC
     # Each also fires an hour off in the other season (20:17 CET / 22:17 CEST); those runs are harmless:
     # "not published yet" or "already cached". The "Fetch, validate, publish" step runs
-    # `negprice pvpc-refresh` instead of `run` for exactly these two cron strings; keep them in sync.
+    # `negprice refresh --with-pvpc` for these two cron strings, so evening runs are wholesale retries too.
     - cron: "17 19 * * *" # 21:17 CEST | 20:17 CET
     - cron: "17 20 * * *" # 21:17 CET | 22:17 CEST
     # Sunday weekly summary, target 10:17 Madrid (the week Mon-Sun is complete: Sunday's prices were
@@ -80,8 +80,7 @@ jobs:
           RUN_MODE: ${{ inputs.mode }}
         run: |
           if [ "$SCHEDULE" = "17 19 * * *" ] || [ "$SCHEDULE" = "17 20 * * *" ]; then
-            echo "mode=pvpc" >> "$GITHUB_OUTPUT"
-            negprice pvpc-refresh
+            negprice refresh --with-pvpc
             exit 0
           fi
           if [ "$SCHEDULE" = "17 8 * * 0" ] || [ "$SCHEDULE" = "17 9 * * 0" ] || [ "$RUN_MODE" = "weekly" ]; then
@@ -89,6 +88,10 @@ jobs:
             args=(weekly)
             if [ -n "$DATE" ]; then args+=(--week-ending "$DATE"); fi
             negprice "${args[@]}"
+            exit 0
+          fi
+          if [ -z "$DATE" ] && [ "$FORCE" != "true" ]; then
+            negprice refresh
             exit 0
           fi
           args=(run --deadline 16:00)
