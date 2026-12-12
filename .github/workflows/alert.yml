@@ -53,7 +53,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: daily-alert
@@ -61,6 +61,8 @@ concurrency:
 
 jobs:
   alert:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     outputs:
       processed: ${{ steps.run.outputs.processed }}
@@ -141,25 +143,13 @@ jobs:
           retention-days: 14
 
   pages:
-    # Disabled by default: GitHub Pages on the Free plan needs a public repo. Set repo variable
-    # PAGES_ENABLED=true (and Pages source = GitHub Actions) to turn it on.
     needs: alert
-    if: vars.PAGES_ENABLED == 'true' && needs.alert.outputs.processed == 'true' && !inputs.dry_run
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true' && needs.alert.outputs.processed == 'true' && !inputs.dry_run
+    uses: ./.github/workflows/pages-publish.yml
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }} # include the data commit made by the alert job
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v4

@@ -127,6 +127,11 @@ Manual runs: Actions → daily-alert → Run workflow, with optional `mode` (`da
 don't commit). The Pages deploy job exists but is disabled unless the repo variable `PAGES_ENABLED` is
 `true` (Pages on the Free plan needs a public repo).
 
+Deploy reliability: both entry points share one Pages workflow and concurrency group. Each run checks out
+the latest `main` after obtaining that lock, then uploads the site and deploys it in separate jobs. Only
+the deploy job can publish. If data has been committed but the public site is stale, use Actions →
+pages → Run workflow on `main` to publish a fresh artifact without reprocessing prices.
+
 ## Weekly summary
 
 `negprice weekly` summarises one Monday–Sunday week of delivery dates (Europe/Madrid) from
