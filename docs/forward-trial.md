@@ -10,21 +10,26 @@ decisions on unseen dates can establish incremental skill.
 
 - One Spanish bidding zone, one delivery date, one optional charge-then-discharge cycle, two hours per leg,
   85% round-trip efficiency and an illustrative €15/MWh charged hurdle. Use only 96-slot days for v0.
-- Freeze a policy/configuration hash before collection. Each day publish one receipt per policy and date with
-  the candidate schedule or explicit abstention, version, and hashes of the inputs known at decision time.
-  Do not publish REE forecast payloads or credentials. Start with timestamped demand and wind-plus-solar
-  predictions and prior OMIE curves. Observed generation is not a forecast input.
-- Aim to witness at 11:30 Madrid; hard trial cutoff 11:50 on the day before delivery, ahead of the noon auction.
-  The planned witness is a public GitHub release asset. Use the host’s upload metadata, stable asset ID, and
-  SHA-256 digest of the bytes. A timestamp typed into the JSON or in a Git commit is not evidence.
-  v0 can check public asset metadata, but the uploader and running ledger are not deployed.
-- Report all dates: eligible scored, documented abstention, missing/late receipt, missing market data or
-  clock-change exclusion. Never pass a missing receipt off as a valid no-cycle decision. Duplicate receipts
-  have no valid candidate outcome. Publish coverage as well as scores.
-- After the auction, independently reconstruct the baseline from the prior four matching weekday OMIE
-  curves; score both frozen decisions on the realised target curve using the v1 assumptions.
-  Report paired lift per MWh of daily charging allowance, dates that missed the cost hurdle, and coverage.
-- First checkpoint: 30 consecutive eligible dates as a smoke test, not proof. For a prespecified 90-date
+- Before the first decision day, publicly register a 90-calendar-date window and a SHA-256 digest of the
+  candidate implementation and configuration in a locked, immutable GitHub release tagged
+  `power-pulse-forward-v0`. Its `trial.json` contains `first_delivery`, `last_delivery`, and `policy_sha256`.
+  Publish the deterministic policy bundle separately and supply its hash in that registration; do not
+  publish REE forecast payloads or credentials. Observed generation is not a forecast input.
+- Aim to publish at 11:30 Madrid; hard trial cutoff 11:50 on the day before delivery, ahead of the noon auction.
+  Publish one decision receipt (schedule or explicit abstention, registered policy hash, input hash) in an
+  immutable GitHub prerelease tagged `power-pulse-forward-v0-YYYY-MM-DD` (delivery date). The verifier requires
+  both the asset and its enclosing release to be public by the cutoff, matching the bytes to the host's digest.
+  An early upload followed by a late publication fails. The uploader and running ledger are not deployed.
+- Report every calendar date: scored (including explicit abstention), missing/late receipt, missing market data,
+  or clock-change exclusion. Only clock-change target dates are excluded from the coverage denominator;
+  missing receipts or prices cannot turn into successful abstentions or exclusions. The canonical daily tag
+  and exactly one matching asset prevent choosing between alternative receipts in the same release.
+- After the auction, independently reconstruct the baseline from the four most recent regular matching weekdays.
+  Skip only known Madrid clock-change dates, not ordinary days with missing data. This is the forward-trial
+  comparator; the frozen historical v1 replay is unchanged. Score both frozen decisions on the realised target
+  curve using the v1 assumptions. Report paired lift per MWh of daily charging allowance, dates that missed
+  the cost hurdle, and coverage.
+- First checkpoint: 30 consecutive eligible dates as a smoke test outside the registered window, not proof. For a prespecified 90-date
   shadow trial, advance only if coverage is ≥95%, paired average lift is positive with a weekly block-bootstrap
   95% interval above zero, and the candidate does not produce more below-hurdle cycles. Otherwise report the
   result and keep the baseline. Do not select or retune the candidate using the scored interval.
@@ -39,13 +44,14 @@ or that a simulated schedule would clear.
 ## Run the prototype
 
 ```sh
-python3 scripts/verify_forward_receipt.py --receipt receipt.json --asset-id 123 --market-csv periods.csv
+python3 scripts/verify_forward_receipt.py --receipt receipt.json --market-csv periods.csv
 ```
 
-The example asset ID is a placeholder, not a live receipt. Use the actual numeric asset ID and source market
+The command requires the canonical public registration and daily release; neither exists yet. Use market
 history checked against OMIE. The receipt is JSON with `schema_version`, `delivery_date`, `policy_sha256`,
 `input_sha256`, and `schedule` (two zero-based quarter-hour starts or null). The scorer emits signed
 integers with a scale of 160,000 units per EUR/MWh charged. This matches the frozen v1 replay.
 
 References: [OMIE's day-ahead session](https://www.omie.es/en/mercado-de-electricidad) and
-[GitHub asset digest and timestamps](https://docs.github.com/en/rest/releases/assets).
+[GitHub asset digest and timestamps](https://docs.github.com/en/rest/releases/assets), and
+[GitHub release metadata](https://docs.github.com/en/rest/releases/releases).

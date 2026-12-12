@@ -5,7 +5,7 @@ import csv
 import hashlib
 import json
 import re
-from datetime import datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from pathlib import Path
 from urllib.request import urlopen
@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 MADRID = ZoneInfo("Europe/Madrid")
 REPO = "jvanders22/spain-negative-price-alert"
+TRIAL_TAG = "power-pulse-forward-v0"
 UNIT = 160_000  # Internal margin units per EUR/MWh charged.
 HURDLE = 15 * UNIT
 PAIRS = [(i, j) for i in range(89) for j in range(i + 8, 89)]
@@ -25,25 +26,85 @@ def timestamp(raw):
     return result
 
 
-def verify(raw, metadata):
+def delivery_date(raw):
+    day = date.fromisoformat(raw)
+    if raw != day.isoformat():
+        raise ValueError("Non-canonical delivery date")
+    return day
+
+
+def decision_cutoff(day):
+    return datetime.combine(day - timedelta(days=1), time(11, 50), MADRID)
+
+
+def regular_day(day):
+    start = datetime.combine(day, time(), MADRID).astimezone(UTC)
+    end = datetime.combine(day + timedelta(days=1), time(), MADRID).astimezone(UTC)
+    return end - start == timedelta(hours=24)
+
+
+def reference_days(day):
+    if not regular_day(day):
+        raise ValueError(f"{day}: clock-change exclusion")
+    prior = []
+    while len(prior) < 4:
+        day -= timedelta(days=7)
+        if regular_day(day):
+            prior.append(day)
+    return prior
+
+
+def public_asset(release, tag, name, cutoff):
+    if (
+        release.get("tag_name") != tag
+        or release.get("draft") is not False
+        or release.get("immutable") is not True
+        or not release.get("published_at")
+    ):
+        raise ValueError("Witness must be the named public immutable GitHub release")
+    published = timestamp(release["published_at"])
+    if published >= cutoff:
+        raise ValueError("Release was not public before cutoff")
+    assets = [asset for asset in release["assets"] if asset.get("name") == name]
+    if len(assets) != 1 or assets[0].get("state") != "uploaded":
+        raise ValueError("Release must contain exactly one matching uploaded asset")
+    asset = assets[0]
+    start, updated = (timestamp(asset[key]) for key in ("created_at", "updated_at"))
+    if not start <= updated < cutoff:
+        raise ValueError("Asset was not uploaded before cutoff")
+    return asset, start, published
+
+
+def verify_registration(raw, release, day):
+    registration = json.loads(raw)
+    first, last = (delivery_date(registration[k]) for k in ("first_delivery", "last_delivery"))
+    if not first <= day <= last or (last - first).days != 89:
+        raise ValueError("Receipt is outside the registered 90-date window")
+    policy_hash = registration["policy_sha256"]
+    if not re.fullmatch(r"[a-f0-9]{64}", policy_hash):
+        raise ValueError("Registration must contain a SHA-256 policy digest")
+    before_trial = datetime.combine(first - timedelta(days=1), time(), MADRID)
+    asset, _, _ = public_asset(release, TRIAL_TAG, "trial.json", before_trial)
+    if asset.get("digest") != f"sha256:{hashlib.sha256(raw).hexdigest()}":
+        raise ValueError("Registration hash does not match the public asset")
+    return policy_hash
+
+
+def verify(raw, release, registration_raw, registration_release):
     receipt = json.loads(raw)
     if type(receipt.get("schema_version")) is not int or receipt["schema_version"] != 1:
         raise ValueError("Unsupported receipt schema")
-    day = datetime.strptime(receipt["delivery_date"], "%Y-%m-%d").date()
-    if receipt["delivery_date"] != day.isoformat():
-        raise ValueError("Non-canonical delivery date")
-    name = f"power-pulse-{day}.json"
-    cutoff = datetime.combine(day - timedelta(days=1), time(11, 50), MADRID)
-    digest = f"sha256:{hashlib.sha256(raw).hexdigest()}"
-    if (
-        metadata.get("state") != "uploaded"
-        or metadata.get("name") != name
-        or metadata.get("digest") != digest
-    ):
-        raise ValueError("Wrong upload name, state or hash")
-    start, updated = (timestamp(metadata[key]) for key in ("created_at", "updated_at"))
-    if start.astimezone(MADRID).date() != cutoff.date() or not start <= updated < cutoff:
-        raise ValueError("Asset was not uploaded on the decision day before cutoff")
+    day = delivery_date(receipt["delivery_date"])
+    reference_days(day)  # Reject clock-change targets even if they have a receipt.
+    cutoff = decision_cutoff(day)
+    asset, started, published = public_asset(release, f"{TRIAL_TAG}-{day}", f"power-pulse-{day}.json", cutoff)
+    if any(t.astimezone(MADRID).date() != cutoff.date() for t in (started, published)):
+        raise ValueError("Asset and release must be witnessed on the decision day")
+    if asset.get("digest") != f"sha256:{hashlib.sha256(raw).hexdigest()}":
+        raise ValueError("Receipt hash does not match the public asset")
+    registered_hash = verify_registration(registration_raw, registration_release, day)
+    if receipt.get("policy_sha256") != registered_hash:
+        raise ValueError("Receipt does not match the registered policy")
     for key in ("policy_sha256", "input_sha256"):
         if not re.fullmatch(r"[a-f0-9]{64}", receipt.get(key, "")):
             raise ValueError(f"{key} must be a SHA-256 hex digest")
@@ -55,11 +116,11 @@ def verify(raw, metadata):
         or not 0 <= pair[0] <= pair[1] - 8 <= 80
     ):
         raise ValueError("Schedule must be null or two ordered, non-overlapping in-day starts")
-    return day, pair
+    return day, pair, asset["id"]
 
 
 def price_curves(path, day):
-    wanted = {day, *(day - timedelta(days=7 * w) for w in range(1, 5))}
+    wanted = [day, *reference_days(day)]
     curves = {d.isoformat(): [] for d in wanted}
     with path.open(newline="") as stream:
         for row in csv.DictReader(stream):
@@ -70,10 +131,10 @@ def price_curves(path, day):
             if t.date().isoformat() != row["date"] or cents != int(cents):
                 raise ValueError("Malformed market observation")
             curves[row["date"]].append((t.hour * 60 + t.minute, int(cents)))
-    for date, rows in curves.items():
+    for iso_day, rows in curves.items():
         rows.sort()
         if [t for t, _ in rows] != list(range(0, 1440, 15)):
-            raise ValueError(f"{date}: missing or ineligible 96-slot curve")
+            raise ValueError(f"{iso_day}: missing or ineligible 96-slot curve")
     actual = [v for _, v in curves.pop(str(day))]
     prior = list(curves.values())
     median = []
@@ -104,19 +165,26 @@ def score(market, typical, candidate):
     }
 
 
+def github_release(tag):
+    with urlopen(f"https://api.github.com/repos/{REPO}/releases/tags/{tag}", timeout=15) as stream:
+        return json.load(stream)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path, required=True)
-    parser.add_argument("--asset-id", type=int, required=True)
     parser.add_argument("--market-csv", type=Path, required=True)
     args = parser.parse_args()
-    with urlopen(
-        f"https://api.github.com/repos/{REPO}/releases/assets/{args.asset_id}", timeout=15
-    ) as stream:
-        metadata = json.load(stream)
-    day, schedule = verify(args.receipt.read_bytes(), metadata)
+    raw = args.receipt.read_bytes()
+    target = delivery_date(json.loads(raw)["delivery_date"])
+    registration = github_release(TRIAL_TAG)
+    with urlopen(f"https://github.com/{REPO}/releases/download/{TRIAL_TAG}/trial.json", timeout=15) as stream:
+        registration_raw = stream.read()
+    day, schedule, asset_id = verify(
+        raw, github_release(f"{TRIAL_TAG}-{target}"), registration_raw, registration
+    )
     scored = score(*price_curves(args.market_csv, day), schedule)
-    print(json.dumps({"delivery_date": str(day), "witness_asset_id": args.asset_id, **scored}, indent=2))
+    print(json.dumps({"delivery_date": str(day), "witness_asset_id": asset_id, **scored}, indent=2))
 
 
 if __name__ == "__main__":
