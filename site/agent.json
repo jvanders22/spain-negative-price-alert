@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Spain Power Pulse",
+  "description": "Read-only Spanish day-ahead wholesale power data and a reproducible battery-window benchmark.",
+  "base_url": "https://jvanders22.github.io/spain-negative-price-alert/",
+  "endpoints": {
+    "market_latest": "market/v1/latest.json",
+    "market_summary": "latest.json",
+    "market_history_csv": "https://raw.githubusercontent.com/jvanders22/spain-negative-price-alert/main/data/history/periods.csv",
+    "benchmark_docs": "benchmark/v1/",
+    "benchmark_dataset": "benchmark/v1/dataset.json",
+    "benchmark_results": "benchmark/v1/results.json",
+    "benchmark_verifier": "benchmark/v1/verify.py"
+  },
+  "freshness": "Check delivery_date against the requested date. After check_for_next_delivery_at_utc, independently check OMIE if the next delivery is still missing. A successful response does not imply fresh data.",
+  "source": "https://www.omie.es/en/market-results/daily/daily-market/day-ahead-price",
+  "limitations": [
+    "Market endpoints are published day-ahead clearing prices, not intraday prices, forecasts, or retail tariffs.",
+    "Benchmark v1 is a public historical simulation, not trading P&L or proof of pre-auction forecasting skill.",
+    "No accounts, keys, write operations, or trading endpoints."
+  ]
+}

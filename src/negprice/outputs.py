@@ -17,6 +17,7 @@ from email.utils import format_datetime
 from pathlib import Path
 from statistics import median
 from xml.sax.saxutils import escape
+from zoneinfo import ZoneInfo
 
 import matplotlib
 
@@ -68,6 +69,32 @@ def latest_json(s: dict) -> str:
         **s,
     }
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+
+
+def market_json(day: dt.date, periods: pd.DataFrame, source: dict) -> str:
+    """Versioned, UTC-indexed delivery-day prices for machine consumers."""
+    check = dt.datetime.combine(day, dt.time(16), tzinfo=ZoneInfo(sm.TZ)).astimezone(dt.UTC)
+    rows = periods.sort_values("ts_utc")
+    doc = {
+        "schema_version": 1,
+        "market": "OMIE day-ahead",
+        "bidding_zone": "ES",
+        "delivery_date": str(day),
+        "timezone": sm.TZ,
+        "units": "EUR/MWh",
+        "check_for_next_delivery_at_utc": check.isoformat().replace("+00:00", "Z"),
+        "source": source,
+        "period_count": len(rows),
+        "periods": [
+            {
+                "start_utc": row.ts_utc.isoformat().replace("+00:00", "Z"),
+                "minutes": int(row.mtu_min),
+                "price": float(row.price_es),
+            }
+            for row in rows.itertuples(index=False)
+        ],
+    }
+    return json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
 def headline(s: dict) -> str:
@@ -320,7 +347,8 @@ for battery efficiency, fees or wear, and is not a forecast or a realised profit
 </div>
 </details>
 </main>
-<footer>{e(ATTRIBUTION)} <a href="{REPO_URL}">Source code and method</a>.</footer>
+<footer>{e(ATTRIBUTION)} <a href="{REPO_URL}">Source code and method</a> ·
+<a href="agent.json">Agent data</a> · <a href="benchmark/v1/">Benchmark</a>.</footer>
 </body>
 </html>
 """
@@ -351,7 +379,14 @@ def complete(root: Path, day: dt.date) -> bool:
     """True when the per-day and site outputs for ``day`` exist."""
     root = Path(root)
     need = [root / "drafts" / f"{day}.md", root / "site" / "charts" / f"{day}.png"]
-    names = ("latest.json", "feed.xml", "index.html", "charts/latest.png", "estimate/latest.json")
+    names = (
+        "latest.json",
+        "feed.xml",
+        "index.html",
+        "charts/latest.png",
+        "estimate/latest.json",
+        "market/v1/latest.json",
+    )
     need += [root / "site" / n for n in (*names, retail_site.EXPLAINER)]
     return all(p.exists() for p in need)
 
@@ -400,7 +435,11 @@ def build(root: Path, chart_dates: list[dt.date] = ()) -> dict | None:
     _write_text(site / "latest.json", latest_json(latest))
     _write_text(site / "feed.xml", feed_xml(recent))
     periods = history.read_periods(root)
-    est = retail_site.write(root, dates[-1], periods[periods["date"] == dates[-1].isoformat()])
+    latest_periods = periods[periods["date"] == dates[-1].isoformat()]
+    _write_text(
+        site / "market" / "v1" / "latest.json", market_json(dates[-1], latest_periods, latest["source"])
+    )
+    est = retail_site.write(root, dates[-1], latest_periods)
     _write_index(root, latest, recent, est, daily, periods)
     calendar_feed.build(root, periods)
     for day in sorted({*chart_dates, dates[-1]}):

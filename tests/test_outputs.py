@@ -117,3 +117,13 @@ def test_estimate_unavailable_outside_table_year(tmp_path):
     assert not list((tmp_path / "site" / "estimate").glob("*.csv"))
     assert "No estimate for this day" in (tmp_path / "site" / "index.html").read_text()
     assert "No worked example" in (tmp_path / "site" / "wholesale-vs-bill.html").read_text()
+
+
+def test_market_json_exposes_each_interval_and_freshness(site):
+    doc = json.loads((site / "site" / "market" / "v1" / "latest.json").read_text())
+    assert doc["delivery_date"] == "2026-10-10"
+    assert doc["check_for_next_delivery_at_utc"] == "2026-10-10T14:00:00Z"
+    assert doc["period_count"] == len(doc["periods"]) == 96
+    assert {row["minutes"] for row in doc["periods"]} == {15}
+    assert doc["periods"][0]["start_utc"] == "2026-10-09T22:00:00Z"
+    assert min(row["price"] for row in doc["periods"]) < 0

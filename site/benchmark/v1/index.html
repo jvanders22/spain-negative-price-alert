@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spain Power Pulse · Battery benchmark v1</title>
+  <style>
+    body { font: 1.05rem/1.6 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #17212b; }
+    code { overflow-wrap: anywhere; } ul { padding-left: 1.25rem; } h1, h2 { line-height: 1.2; } a { color: #145386; }
+  </style>
+</head>
+<body>
+  <nav><a href="../../">Power Pulse</a> · <a href="../../agent.json">Agent manifest</a></nav>
+  <h1>Can a simple rule pick useful battery windows?</h1>
+  <p>Benchmark v1 replays 174 eligible Spanish day-ahead delivery days from 16 June to 12 December 2026.
+    An ordinary same-weekday rule captured 93% of the average margin available with perfect hindsight in this simulation.</p>
+  <p><a href="./dataset.json">Frozen inputs</a> · <a href="./results.json">Daily and aggregate results</a> · <a href="./verify.py">Independent replay script</a></p>
+  <h2>Run it yourself</h2>
+  <p>Save those three files to the same directory and run <code>python3 verify.py</code>.
+    It uses Python 3.9+ with system time-zone data, no packages, no keys and no network calls.
+    Edit the dataset or expected output and the original verification fails.
+    To reconstruct the fixture independently, download the
+    <a href="https://raw.githubusercontent.com/jvanders22/spain-negative-price-alert/638a534a246aa7061cd5da7c457365fe2eb8c557/data/history/periods.csv">pinned OMIE-derived source CSV</a>
+    and run <code>python3 verify.py --source-csv periods.csv</code>. The source file names can also be audited against
+    <a href="https://www.omie.es/es/file-access-list">OMIE's archive</a>.</p>
+  <h2>Score your own policy</h2>
+  <p>Run <code>python3 verify.py --submission schedule.json</code>. Your JSON object must include every
+    date in <code>results.json</code>'s <code>daily</code> object, with either <code>null</code> (sit out) or
+    <code>[charge_start, discharge_start]</code>. Starts are zero-based Madrid quarter-hours.
+    For example, <code>[52,76]</code> starts charging at 13:00 and discharging at 19:00. The verifier
+    rejects overlapping windows, incomplete date sets and out-of-day starts.
+    Scoring a schedule does not prove it was selected before the auction.</p>
+  <h2>What it measures</h2>
+  <ul>
+    <li>One optional cycle with two hours of charging before two hours of discharging. Net margin per MWh charged is 85% of sell price minus buy price minus an illustrative €15 hurdle. No-cycle days score zero.</li>
+    <li>The two causal rules use only the prior delivery day or the median profile from four prior matching weekdays. They pick a pair before seeing the target day and only act if their own estimated margin clears the hurdle. Ties take the earliest charge, then earliest discharge.</li>
+    <li>Perfect hindsight uses the target day's realised curve. It is an upper bound under the same rules, not a forecast. Days without a full 96-slot target and all required 96-slot inputs are excluded, including clock-change effects. The daily scorecard lists starts and margins.</li>
+  </ul>
+  <p>Results use a price-taking schedule scored at realised day-ahead prices. They do not model bid clearing,
+    grid fees, intraday trading, ancillary revenues or the economics of a specific battery. This is a fixed,
+    public replay: a new rule can be checked for reproducibility here, but evidence of live skill requires
+    forecasts archived before the auction and scored on later dates.</p>
+  <p>Price source: OMIE, Spanish bidding zone, wholesale EUR/MWh. The fixture stores integer cents per MWh.</p>
+</body>
+</html>

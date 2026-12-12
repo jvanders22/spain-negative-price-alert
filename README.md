@@ -8,6 +8,15 @@ Why: zero-price days are now routine in Spain (solar at midday), but most tools 
 update around 20:15. The OMIE day-ahead result is public ~7 hours earlier, at quarter-hour resolution. This
 repo turns it into a small, tested, idempotent data pipeline.
 
+## Use it from an agent
+
+Start with the [read-only JSON manifest](https://jvanders22.github.io/spain-negative-price-alert/agent.json).
+It links to the [period-level market feed](https://jvanders22.github.io/spain-negative-price-alert/market/v1/latest.json)
+and the [frozen battery-window benchmark](https://jvanders22.github.io/spain-negative-price-alert/benchmark/v1/).
+Always check the delivery date. The v1 benchmark bundles exact inputs, daily scores and a standard-library
+replay script. You can also reconstruct its input from the pinned source CSV. This is an independently
+reproducible simulation, not an independently accredited forecast or trading result.
+
 ## Case study
 
 <!-- case-study:start -->
