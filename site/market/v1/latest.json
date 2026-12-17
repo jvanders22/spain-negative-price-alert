@@ -2,496 +2,496 @@
   "schema_version": 1,
   "market": "OMIE day-ahead",
   "bidding_zone": "ES",
-  "delivery_date": "2026-12-17",
+  "delivery_date": "2026-12-18",
   "timezone": "Europe/Madrid",
   "units": "EUR/MWh",
-  "check_for_next_delivery_at_utc": "2026-12-17T15:00:00Z",
+  "check_for_next_delivery_at_utc": "2026-12-18T15:00:00Z",
   "source": {
-    "file": "marginalpdbc_20261217.1",
+    "file": "marginalpdbc_20261218.1",
     "version": 1,
-    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261217.1"
+    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261218.1"
   },
   "period_count": 96,
   "periods": [
     {
-      "start_utc": "2026-12-16T23:00:00Z",
+      "start_utc": "2026-12-17T23:00:00Z",
       "minutes": 15,
-      "price": 225.81
+      "price": 174.09
     },
     {
-      "start_utc": "2026-12-16T23:15:00Z",
+      "start_utc": "2026-12-17T23:15:00Z",
       "minutes": 15,
-      "price": 221.27
+      "price": 167.19
     },
     {
-      "start_utc": "2026-12-16T23:30:00Z",
+      "start_utc": "2026-12-17T23:30:00Z",
       "minutes": 15,
-      "price": 216.25
+      "price": 156.11
     },
     {
-      "start_utc": "2026-12-16T23:45:00Z",
+      "start_utc": "2026-12-17T23:45:00Z",
       "minutes": 15,
-      "price": 202.0
+      "price": 151.89
     },
     {
-      "start_utc": "2026-12-17T00:00:00Z",
+      "start_utc": "2026-12-18T00:00:00Z",
       "minutes": 15,
-      "price": 208.09
+      "price": 159.85
     },
     {
-      "start_utc": "2026-12-17T00:15:00Z",
+      "start_utc": "2026-12-18T00:15:00Z",
       "minutes": 15,
-      "price": 198.59
+      "price": 152.62
     },
     {
-      "start_utc": "2026-12-17T00:30:00Z",
+      "start_utc": "2026-12-18T00:30:00Z",
       "minutes": 15,
-      "price": 195.13
+      "price": 151.09
     },
     {
-      "start_utc": "2026-12-17T00:45:00Z",
+      "start_utc": "2026-12-18T00:45:00Z",
       "minutes": 15,
-      "price": 188.93
+      "price": 143.35
     },
     {
-      "start_utc": "2026-12-17T01:00:00Z",
+      "start_utc": "2026-12-18T01:00:00Z",
       "minutes": 15,
-      "price": 186.0
+      "price": 147.08
     },
     {
-      "start_utc": "2026-12-17T01:15:00Z",
+      "start_utc": "2026-12-18T01:15:00Z",
       "minutes": 15,
-      "price": 182.56
+      "price": 140.0
     },
     {
-      "start_utc": "2026-12-17T01:30:00Z",
+      "start_utc": "2026-12-18T01:30:00Z",
       "minutes": 15,
-      "price": 182.17
+      "price": 139.0
     },
     {
-      "start_utc": "2026-12-17T01:45:00Z",
+      "start_utc": "2026-12-18T01:45:00Z",
       "minutes": 15,
-      "price": 182.16
+      "price": 135.92
     },
     {
-      "start_utc": "2026-12-17T02:00:00Z",
+      "start_utc": "2026-12-18T02:00:00Z",
       "minutes": 15,
-      "price": 181.83
+      "price": 138.11
     },
     {
-      "start_utc": "2026-12-17T02:15:00Z",
+      "start_utc": "2026-12-18T02:15:00Z",
       "minutes": 15,
-      "price": 181.94
+      "price": 133.21
     },
     {
-      "start_utc": "2026-12-17T02:30:00Z",
+      "start_utc": "2026-12-18T02:30:00Z",
       "minutes": 15,
-      "price": 181.83
+      "price": 130.0
     },
     {
-      "start_utc": "2026-12-17T02:45:00Z",
+      "start_utc": "2026-12-18T02:45:00Z",
       "minutes": 15,
-      "price": 181.83
+      "price": 130.35
     },
     {
-      "start_utc": "2026-12-17T03:00:00Z",
+      "start_utc": "2026-12-18T03:00:00Z",
       "minutes": 15,
-      "price": 181.83
+      "price": 126.74
     },
     {
-      "start_utc": "2026-12-17T03:15:00Z",
+      "start_utc": "2026-12-18T03:15:00Z",
       "minutes": 15,
-      "price": 181.83
+      "price": 128.3
     },
     {
-      "start_utc": "2026-12-17T03:30:00Z",
+      "start_utc": "2026-12-18T03:30:00Z",
       "minutes": 15,
-      "price": 181.83
+      "price": 133.33
     },
     {
-      "start_utc": "2026-12-17T03:45:00Z",
+      "start_utc": "2026-12-18T03:45:00Z",
       "minutes": 15,
-      "price": 181.94
+      "price": 137.15
     },
     {
-      "start_utc": "2026-12-17T04:00:00Z",
+      "start_utc": "2026-12-18T04:00:00Z",
       "minutes": 15,
-      "price": 181.83
+      "price": 136.28
     },
     {
-      "start_utc": "2026-12-17T04:15:00Z",
+      "start_utc": "2026-12-18T04:15:00Z",
       "minutes": 15,
-      "price": 181.94
+      "price": 138.77
     },
     {
-      "start_utc": "2026-12-17T04:30:00Z",
+      "start_utc": "2026-12-18T04:30:00Z",
       "minutes": 15,
-      "price": 182.05
+      "price": 138.91
     },
     {
-      "start_utc": "2026-12-17T04:45:00Z",
+      "start_utc": "2026-12-18T04:45:00Z",
       "minutes": 15,
-      "price": 182.27
+      "price": 143.21
     },
     {
-      "start_utc": "2026-12-17T05:00:00Z",
+      "start_utc": "2026-12-18T05:00:00Z",
       "minutes": 15,
-      "price": 186.0
+      "price": 152.1
     },
     {
-      "start_utc": "2026-12-17T05:15:00Z",
+      "start_utc": "2026-12-18T05:15:00Z",
       "minutes": 15,
-      "price": 195.13
+      "price": 155.05
     },
     {
-      "start_utc": "2026-12-17T05:30:00Z",
+      "start_utc": "2026-12-18T05:30:00Z",
       "minutes": 15,
-      "price": 199.4
+      "price": 161.42
     },
     {
-      "start_utc": "2026-12-17T05:45:00Z",
+      "start_utc": "2026-12-18T05:45:00Z",
       "minutes": 15,
-      "price": 201.1
+      "price": 174.0
     },
     {
-      "start_utc": "2026-12-17T06:00:00Z",
+      "start_utc": "2026-12-18T06:00:00Z",
       "minutes": 15,
-      "price": 219.67
+      "price": 186.89
     },
     {
-      "start_utc": "2026-12-17T06:15:00Z",
+      "start_utc": "2026-12-18T06:15:00Z",
       "minutes": 15,
-      "price": 225.81
+      "price": 194.0
     },
     {
-      "start_utc": "2026-12-17T06:30:00Z",
+      "start_utc": "2026-12-18T06:30:00Z",
       "minutes": 15,
-      "price": 228.86
+      "price": 197.62
     },
     {
-      "start_utc": "2026-12-17T06:45:00Z",
+      "start_utc": "2026-12-18T06:45:00Z",
       "minutes": 15,
-      "price": 229.25
+      "price": 201.0
     },
     {
-      "start_utc": "2026-12-17T07:00:00Z",
+      "start_utc": "2026-12-18T07:00:00Z",
       "minutes": 15,
-      "price": 230.12
+      "price": 197.7
     },
     {
-      "start_utc": "2026-12-17T07:15:00Z",
-      "minutes": 15,
-      "price": 231.06
-    },
-    {
-      "start_utc": "2026-12-17T07:30:00Z",
-      "minutes": 15,
-      "price": 232.26
-    },
-    {
-      "start_utc": "2026-12-17T07:45:00Z",
-      "minutes": 15,
-      "price": 230.55
-    },
-    {
-      "start_utc": "2026-12-17T08:00:00Z",
-      "minutes": 15,
-      "price": 230.12
-    },
-    {
-      "start_utc": "2026-12-17T08:15:00Z",
-      "minutes": 15,
-      "price": 227.47
-    },
-    {
-      "start_utc": "2026-12-17T08:30:00Z",
-      "minutes": 15,
-      "price": 225.81
-    },
-    {
-      "start_utc": "2026-12-17T08:45:00Z",
-      "minutes": 15,
-      "price": 212.73
-    },
-    {
-      "start_utc": "2026-12-17T09:00:00Z",
-      "minutes": 15,
-      "price": 227.3
-    },
-    {
-      "start_utc": "2026-12-17T09:15:00Z",
-      "minutes": 15,
-      "price": 223.47
-    },
-    {
-      "start_utc": "2026-12-17T09:30:00Z",
-      "minutes": 15,
-      "price": 204.0
-    },
-    {
-      "start_utc": "2026-12-17T09:45:00Z",
-      "minutes": 15,
-      "price": 195.13
-    },
-    {
-      "start_utc": "2026-12-17T10:00:00Z",
-      "minutes": 15,
-      "price": 198.64
-    },
-    {
-      "start_utc": "2026-12-17T10:15:00Z",
-      "minutes": 15,
-      "price": 198.58
-    },
-    {
-      "start_utc": "2026-12-17T10:30:00Z",
-      "minutes": 15,
-      "price": 196.63
-    },
-    {
-      "start_utc": "2026-12-17T10:45:00Z",
-      "minutes": 15,
-      "price": 190.52
-    },
-    {
-      "start_utc": "2026-12-17T11:00:00Z",
-      "minutes": 15,
-      "price": 189.81
-    },
-    {
-      "start_utc": "2026-12-17T11:15:00Z",
-      "minutes": 15,
-      "price": 187.46
-    },
-    {
-      "start_utc": "2026-12-17T11:30:00Z",
-      "minutes": 15,
-      "price": 187.38
-    },
-    {
-      "start_utc": "2026-12-17T11:45:00Z",
-      "minutes": 15,
-      "price": 185.7
-    },
-    {
-      "start_utc": "2026-12-17T12:00:00Z",
-      "minutes": 15,
-      "price": 186.0
-    },
-    {
-      "start_utc": "2026-12-17T12:15:00Z",
-      "minutes": 15,
-      "price": 183.0
-    },
-    {
-      "start_utc": "2026-12-17T12:30:00Z",
-      "minutes": 15,
-      "price": 182.17
-    },
-    {
-      "start_utc": "2026-12-17T12:45:00Z",
-      "minutes": 15,
-      "price": 181.94
-    },
-    {
-      "start_utc": "2026-12-17T13:00:00Z",
-      "minutes": 15,
-      "price": 181.83
-    },
-    {
-      "start_utc": "2026-12-17T13:15:00Z",
-      "minutes": 15,
-      "price": 181.72
-    },
-    {
-      "start_utc": "2026-12-17T13:30:00Z",
-      "minutes": 15,
-      "price": 181.22
-    },
-    {
-      "start_utc": "2026-12-17T13:45:00Z",
-      "minutes": 15,
-      "price": 181.0
-    },
-    {
-      "start_utc": "2026-12-17T14:00:00Z",
-      "minutes": 15,
-      "price": 180.0
-    },
-    {
-      "start_utc": "2026-12-17T14:15:00Z",
-      "minutes": 15,
-      "price": 181.22
-    },
-    {
-      "start_utc": "2026-12-17T14:30:00Z",
-      "minutes": 15,
-      "price": 181.94
-    },
-    {
-      "start_utc": "2026-12-17T14:45:00Z",
-      "minutes": 15,
-      "price": 182.16
-    },
-    {
-      "start_utc": "2026-12-17T15:00:00Z",
-      "minutes": 15,
-      "price": 182.05
-    },
-    {
-      "start_utc": "2026-12-17T15:15:00Z",
-      "minutes": 15,
-      "price": 182.16
-    },
-    {
-      "start_utc": "2026-12-17T15:30:00Z",
-      "minutes": 15,
-      "price": 195.13
-    },
-    {
-      "start_utc": "2026-12-17T15:45:00Z",
-      "minutes": 15,
-      "price": 204.01
-    },
-    {
-      "start_utc": "2026-12-17T16:00:00Z",
-      "minutes": 15,
-      "price": 196.62
-    },
-    {
-      "start_utc": "2026-12-17T16:15:00Z",
-      "minutes": 15,
-      "price": 214.0
-    },
-    {
-      "start_utc": "2026-12-17T16:30:00Z",
-      "minutes": 15,
-      "price": 216.66
-    },
-    {
-      "start_utc": "2026-12-17T16:45:00Z",
-      "minutes": 15,
-      "price": 219.75
-    },
-    {
-      "start_utc": "2026-12-17T17:00:00Z",
-      "minutes": 15,
-      "price": 222.02
-    },
-    {
-      "start_utc": "2026-12-17T17:15:00Z",
-      "minutes": 15,
-      "price": 222.02
-    },
-    {
-      "start_utc": "2026-12-17T17:30:00Z",
-      "minutes": 15,
-      "price": 222.02
-    },
-    {
-      "start_utc": "2026-12-17T17:45:00Z",
-      "minutes": 15,
-      "price": 222.02
-    },
-    {
-      "start_utc": "2026-12-17T18:00:00Z",
-      "minutes": 15,
-      "price": 219.87
-    },
-    {
-      "start_utc": "2026-12-17T18:15:00Z",
-      "minutes": 15,
-      "price": 211.35
-    },
-    {
-      "start_utc": "2026-12-17T18:30:00Z",
-      "minutes": 15,
-      "price": 212.84
-    },
-    {
-      "start_utc": "2026-12-17T18:45:00Z",
-      "minutes": 15,
-      "price": 204.0
-    },
-    {
-      "start_utc": "2026-12-17T19:00:00Z",
-      "minutes": 15,
-      "price": 212.84
-    },
-    {
-      "start_utc": "2026-12-17T19:15:00Z",
-      "minutes": 15,
-      "price": 216.66
-    },
-    {
-      "start_utc": "2026-12-17T19:30:00Z",
-      "minutes": 15,
-      "price": 216.66
-    },
-    {
-      "start_utc": "2026-12-17T19:45:00Z",
-      "minutes": 15,
-      "price": 214.34
-    },
-    {
-      "start_utc": "2026-12-17T20:00:00Z",
-      "minutes": 15,
-      "price": 215.0
-    },
-    {
-      "start_utc": "2026-12-17T20:15:00Z",
+      "start_utc": "2026-12-18T07:15:00Z",
       "minutes": 15,
       "price": 209.0
     },
     {
-      "start_utc": "2026-12-17T20:30:00Z",
+      "start_utc": "2026-12-18T07:30:00Z",
+      "minutes": 15,
+      "price": 209.37
+    },
+    {
+      "start_utc": "2026-12-18T07:45:00Z",
+      "minutes": 15,
+      "price": 209.37
+    },
+    {
+      "start_utc": "2026-12-18T08:00:00Z",
+      "minutes": 15,
+      "price": 206.87
+    },
+    {
+      "start_utc": "2026-12-18T08:15:00Z",
       "minutes": 15,
       "price": 200.0
     },
     {
-      "start_utc": "2026-12-17T20:45:00Z",
+      "start_utc": "2026-12-18T08:30:00Z",
       "minutes": 15,
-      "price": 191.77
+      "price": 196.73
     },
     {
-      "start_utc": "2026-12-17T21:00:00Z",
+      "start_utc": "2026-12-18T08:45:00Z",
       "minutes": 15,
-      "price": 187.15
+      "price": 196.18
     },
     {
-      "start_utc": "2026-12-17T21:15:00Z",
+      "start_utc": "2026-12-18T09:00:00Z",
       "minutes": 15,
-      "price": 185.7
+      "price": 191.63
     },
     {
-      "start_utc": "2026-12-17T21:30:00Z",
+      "start_utc": "2026-12-18T09:15:00Z",
       "minutes": 15,
-      "price": 182.17
+      "price": 191.63
     },
     {
-      "start_utc": "2026-12-17T21:45:00Z",
+      "start_utc": "2026-12-18T09:30:00Z",
       "minutes": 15,
-      "price": 181.94
+      "price": 181.0
     },
     {
-      "start_utc": "2026-12-17T22:00:00Z",
+      "start_utc": "2026-12-18T09:45:00Z",
       "minutes": 15,
-      "price": 179.06
+      "price": 173.44
     },
     {
-      "start_utc": "2026-12-17T22:15:00Z",
+      "start_utc": "2026-12-18T10:00:00Z",
       "minutes": 15,
-      "price": 174.94
+      "price": 179.07
     },
     {
-      "start_utc": "2026-12-17T22:30:00Z",
+      "start_utc": "2026-12-18T10:15:00Z",
       "minutes": 15,
-      "price": 164.0
+      "price": 173.41
     },
     {
-      "start_utc": "2026-12-17T22:45:00Z",
+      "start_utc": "2026-12-18T10:30:00Z",
       "minutes": 15,
-      "price": 151.0
+      "price": 170.0
+    },
+    {
+      "start_utc": "2026-12-18T10:45:00Z",
+      "minutes": 15,
+      "price": 168.54
+    },
+    {
+      "start_utc": "2026-12-18T11:00:00Z",
+      "minutes": 15,
+      "price": 171.83
+    },
+    {
+      "start_utc": "2026-12-18T11:15:00Z",
+      "minutes": 15,
+      "price": 167.98
+    },
+    {
+      "start_utc": "2026-12-18T11:30:00Z",
+      "minutes": 15,
+      "price": 167.85
+    },
+    {
+      "start_utc": "2026-12-18T11:45:00Z",
+      "minutes": 15,
+      "price": 166.14
+    },
+    {
+      "start_utc": "2026-12-18T12:00:00Z",
+      "minutes": 15,
+      "price": 166.86
+    },
+    {
+      "start_utc": "2026-12-18T12:15:00Z",
+      "minutes": 15,
+      "price": 165.97
+    },
+    {
+      "start_utc": "2026-12-18T12:30:00Z",
+      "minutes": 15,
+      "price": 165.39
+    },
+    {
+      "start_utc": "2026-12-18T12:45:00Z",
+      "minutes": 15,
+      "price": 167.16
+    },
+    {
+      "start_utc": "2026-12-18T13:00:00Z",
+      "minutes": 15,
+      "price": 167.19
+    },
+    {
+      "start_utc": "2026-12-18T13:15:00Z",
+      "minutes": 15,
+      "price": 170.33
+    },
+    {
+      "start_utc": "2026-12-18T13:30:00Z",
+      "minutes": 15,
+      "price": 174.0
+    },
+    {
+      "start_utc": "2026-12-18T13:45:00Z",
+      "minutes": 15,
+      "price": 182.82
+    },
+    {
+      "start_utc": "2026-12-18T14:00:00Z",
+      "minutes": 15,
+      "price": 175.18
+    },
+    {
+      "start_utc": "2026-12-18T14:15:00Z",
+      "minutes": 15,
+      "price": 183.76
+    },
+    {
+      "start_utc": "2026-12-18T14:30:00Z",
+      "minutes": 15,
+      "price": 186.5
+    },
+    {
+      "start_utc": "2026-12-18T14:45:00Z",
+      "minutes": 15,
+      "price": 189.0
+    },
+    {
+      "start_utc": "2026-12-18T15:00:00Z",
+      "minutes": 15,
+      "price": 188.0
+    },
+    {
+      "start_utc": "2026-12-18T15:15:00Z",
+      "minutes": 15,
+      "price": 190.05
+    },
+    {
+      "start_utc": "2026-12-18T15:30:00Z",
+      "minutes": 15,
+      "price": 194.5
+    },
+    {
+      "start_utc": "2026-12-18T15:45:00Z",
+      "minutes": 15,
+      "price": 197.14
+    },
+    {
+      "start_utc": "2026-12-18T16:00:00Z",
+      "minutes": 15,
+      "price": 183.98
+    },
+    {
+      "start_utc": "2026-12-18T16:15:00Z",
+      "minutes": 15,
+      "price": 192.31
+    },
+    {
+      "start_utc": "2026-12-18T16:30:00Z",
+      "minutes": 15,
+      "price": 195.7
+    },
+    {
+      "start_utc": "2026-12-18T16:45:00Z",
+      "minutes": 15,
+      "price": 198.06
+    },
+    {
+      "start_utc": "2026-12-18T17:00:00Z",
+      "minutes": 15,
+      "price": 191.0
+    },
+    {
+      "start_utc": "2026-12-18T17:15:00Z",
+      "minutes": 15,
+      "price": 195.98
+    },
+    {
+      "start_utc": "2026-12-18T17:30:00Z",
+      "minutes": 15,
+      "price": 196.47
+    },
+    {
+      "start_utc": "2026-12-18T17:45:00Z",
+      "minutes": 15,
+      "price": 196.73
+    },
+    {
+      "start_utc": "2026-12-18T18:00:00Z",
+      "minutes": 15,
+      "price": 196.26
+    },
+    {
+      "start_utc": "2026-12-18T18:15:00Z",
+      "minutes": 15,
+      "price": 191.63
+    },
+    {
+      "start_utc": "2026-12-18T18:30:00Z",
+      "minutes": 15,
+      "price": 196.18
+    },
+    {
+      "start_utc": "2026-12-18T18:45:00Z",
+      "minutes": 15,
+      "price": 196.18
+    },
+    {
+      "start_utc": "2026-12-18T19:00:00Z",
+      "minutes": 15,
+      "price": 195.98
+    },
+    {
+      "start_utc": "2026-12-18T19:15:00Z",
+      "minutes": 15,
+      "price": 196.18
+    },
+    {
+      "start_utc": "2026-12-18T19:30:00Z",
+      "minutes": 15,
+      "price": 197.14
+    },
+    {
+      "start_utc": "2026-12-18T19:45:00Z",
+      "minutes": 15,
+      "price": 195.98
+    },
+    {
+      "start_utc": "2026-12-18T20:00:00Z",
+      "minutes": 15,
+      "price": 196.56
+    },
+    {
+      "start_utc": "2026-12-18T20:15:00Z",
+      "minutes": 15,
+      "price": 195.7
+    },
+    {
+      "start_utc": "2026-12-18T20:30:00Z",
+      "minutes": 15,
+      "price": 195.7
+    },
+    {
+      "start_utc": "2026-12-18T20:45:00Z",
+      "minutes": 15,
+      "price": 189.0
+    },
+    {
+      "start_utc": "2026-12-18T21:00:00Z",
+      "minutes": 15,
+      "price": 190.05
+    },
+    {
+      "start_utc": "2026-12-18T21:15:00Z",
+      "minutes": 15,
+      "price": 188.47
+    },
+    {
+      "start_utc": "2026-12-18T21:30:00Z",
+      "minutes": 15,
+      "price": 179.5
+    },
+    {
+      "start_utc": "2026-12-18T21:45:00Z",
+      "minutes": 15,
+      "price": 170.0
+    },
+    {
+      "start_utc": "2026-12-18T22:00:00Z",
+      "minutes": 15,
+      "price": 166.53
+    },
+    {
+      "start_utc": "2026-12-18T22:15:00Z",
+      "minutes": 15,
+      "price": 152.5
+    },
+    {
+      "start_utc": "2026-12-18T22:30:00Z",
+      "minutes": 15,
+      "price": 150.0
+    },
+    {
+      "start_utc": "2026-12-18T22:45:00Z",
+      "minutes": 15,
+      "price": 136.4
     }
   ]
 }
