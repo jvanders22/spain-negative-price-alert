@@ -3,139 +3,139 @@
   "units": "EUR/MWh",
   "timezone": "Europe/Madrid",
   "attribution": "Prices: OMIE (omie.es), day-ahead market, Spain zone. Wholesale prices, not your retail bill.",
-  "date": "2026-12-19",
-  "weekday": "Sat",
+  "date": "2026-12-20",
+  "weekday": "Sun",
   "n_periods": 96,
   "mtu_min": 15,
-  "n_le0": 0,
+  "n_le0": 6,
   "n_neg": 0,
-  "n_cheap": 21,
+  "n_cheap": 66,
   "cheap_threshold": 10.0,
-  "le0_windows": [],
+  "le0_windows": [
+    "11:45–13:15"
+  ],
   "neg_windows": [],
   "cheap_windows": [
-    "05:30–06:00",
-    "06:15–06:45",
-    "12:00–16:15"
+    "00:30–17:00"
   ],
-  "min_price": 3.41,
-  "min_time": "13:45",
-  "max_price": 115.0,
-  "max_time": "00:00",
-  "mean_price": 46.11,
-  "midday_mean": 22.48,
-  "evening_mean": 87.88,
-  "evening_minus_midday": 65.4,
+  "min_price": 0.0,
+  "min_time": "11:45",
+  "max_price": 115.53,
+  "max_time": "20:30",
+  "mean_price": 27.27,
+  "midday_mean": 5.97,
+  "evening_mean": 99.09,
+  "evening_minus_midday": 93.12,
   "cheapest_3h": {
-    "start": "12:15",
-    "end": "15:15",
-    "mean": 4.75
+    "start": "11:30",
+    "end": "14:30",
+    "mean": 0.01
   },
-  "is_alert": false,
-  "ytd_zero_days": 159,
+  "is_alert": true,
+  "ytd_zero_days": 160,
   "ytd_zero_days_prev_year": 119,
-  "zero_days_last_365": 159,
+  "zero_days_last_365": 160,
   "hourly": [
     {
       "hour": "00:00",
-      "mean": 89.75
+      "mean": 14.79
     },
     {
       "hour": "01:00",
-      "mean": 63.06
-    },
-    {
-      "hour": "02:00",
-      "mean": 61.93
-    },
-    {
-      "hour": "03:00",
-      "mean": 34.25
-    },
-    {
-      "hour": "04:00",
-      "mean": 20.06
-    },
-    {
-      "hour": "05:00",
-      "mean": 14.41
-    },
-    {
-      "hour": "06:00",
-      "mean": 11.05
-    },
-    {
-      "hour": "07:00",
-      "mean": 39.9
-    },
-    {
-      "hour": "08:00",
-      "mean": 47.62
-    },
-    {
-      "hour": "09:00",
-      "mean": 50.5
-    },
-    {
-      "hour": "10:00",
-      "mean": 47.76
-    },
-    {
-      "hour": "11:00",
-      "mean": 31.54
-    },
-    {
-      "hour": "12:00",
-      "mean": 5.87
-    },
-    {
-      "hour": "13:00",
-      "mean": 5.02
-    },
-    {
-      "hour": "14:00",
-      "mean": 3.41
-    },
-    {
-      "hour": "15:00",
       "mean": 5.83
     },
     {
+      "hour": "02:00",
+      "mean": 5.83
+    },
+    {
+      "hour": "03:00",
+      "mean": 5.83
+    },
+    {
+      "hour": "04:00",
+      "mean": 5.42
+    },
+    {
+      "hour": "05:00",
+      "mean": 5.0
+    },
+    {
+      "hour": "06:00",
+      "mean": 5.83
+    },
+    {
+      "hour": "07:00",
+      "mean": 5.05
+    },
+    {
+      "hour": "08:00",
+      "mean": 5.83
+    },
+    {
+      "hour": "09:00",
+      "mean": 4.52
+    },
+    {
+      "hour": "10:00",
+      "mean": 1.32
+    },
+    {
+      "hour": "11:00",
+      "mean": 0.15
+    },
+    {
+      "hour": "12:00",
+      "mean": 0.0
+    },
+    {
+      "hour": "13:00",
+      "mean": 0.01
+    },
+    {
+      "hour": "14:00",
+      "mean": 0.01
+    },
+    {
+      "hour": "15:00",
+      "mean": 0.69
+    },
+    {
       "hour": "16:00",
-      "mean": 23.34
+      "mean": 3.07
     },
     {
       "hour": "17:00",
-      "mean": 57.11
+      "mean": 42.5
     },
     {
       "hour": "18:00",
-      "mean": 80.32
+      "mean": 78.24
     },
     {
       "hour": "19:00",
-      "mean": 89.36
+      "mean": 87.19
     },
     {
       "hour": "20:00",
-      "mean": 99.04
+      "mean": 108.7
     },
     {
       "hour": "21:00",
-      "mean": 83.85
+      "mean": 112.62
     },
     {
       "hour": "22:00",
-      "mean": 79.28
+      "mean": 87.86
     },
     {
       "hour": "23:00",
-      "mean": 62.31
+      "mean": 68.22
     }
   ],
   "source": {
-    "file": "marginalpdbc_20261219.1",
+    "file": "marginalpdbc_20261220.1",
     "version": 1,
-    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261219.1"
+    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261220.1"
   }
 }

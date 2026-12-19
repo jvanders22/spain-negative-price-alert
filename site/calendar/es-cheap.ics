@@ -77,4 +77,25 @@ DESCRIPTION:Wholesale power in Spain is at or below €10/MWh from 12:00 to
 TRANSP:TRANSPARENT
 URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
 END:VEVENT
+BEGIN:VEVENT
+UID:cheap-es-20261220-2330Z@jvanders22.github.io
+DTSTAMP:20261219T120000Z
+LAST-MODIFIED:20261219T120000Z
+DTSTART:20261219T233000Z
+DTEND:20261220T160000Z
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Cheap power ≤ €10 00:30-17:00 (confirmed)
+DESCRIPTION:Wholesale power in Spain is at or below €10/MWh from 00:30 to
+  17:00 Madrid time on Sun 20 Dec 2026. Lowest €0.00/MWh\, average €3.5
+ 4/MWh.\nConfirmed: OMIE day-ahead market result\, published around 13:00 M
+ adrid time the day before.\nPVPC (regulated 2.0TD tariff): period P3 valle
+ . The PVPC price is added when REE publishes it\, around 20:15 the evening
+  before.\nGood hours to run the dishwasher or washing machine\, charge an 
+ EV or heat water.\nWholesale price\, not your retail bill.\nSource: OMIE (
+ omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/ca
+ lendar/
+TRANSP:TRANSPARENT
+URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
+END:VEVENT
 END:VCALENDAR

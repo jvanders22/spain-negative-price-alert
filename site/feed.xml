@@ -5,7 +5,14 @@
 <link>https://github.com/jvanders22/spain-negative-price-alert</link>
 <description>Daily OMIE day-ahead prices for Spain: zero/negative and cheap periods. Wholesale, not retail.</description>
 <language>en</language>
-<lastBuildDate>Fri, 18 Dec 2026 13:00:00 +0100</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 13:00:00 +0100</lastBuildDate>
+<item>
+<title>ALERT: Sun 2026-12-20 — 6 of 96 quarter-hours at or below €0 (11:45–13:15)</title>
+<link>https://github.com/jvanders22/spain-negative-price-alert</link>
+<description>6 of 96 quarter-hours ≤ €0 (0 negative), 66 ≤ €10. Min 0.00 at 11:45, mean 27.27, max 115.53 €/MWh. Cheapest 3h 11:30–14:30. Prices: OMIE (omie.es), day-ahead market, Spain zone. Wholesale prices, not your retail bill.</description>
+<guid isPermaLink="false">2026-12-20</guid>
+<pubDate>Sat, 19 Dec 2026 13:00:00 +0100</pubDate>
+</item>
 <item>
 <title>Cheapest 3h: Sat 2026-12-19 — 12:15–15:15 at 4.75 €/MWh</title>
 <link>https://github.com/jvanders22/spain-negative-price-alert</link>
@@ -208,13 +215,6 @@
 <description>0 of 96 quarter-hours ≤ €0 (0 negative), 0 ≤ €10. Min 79.62 at 23:45, mean 148.44, max 193.46 €/MWh. Cheapest 3h 11:15–14:15. Prices: OMIE (omie.es), day-ahead market, Spain zone. Wholesale prices, not your retail bill.</description>
 <guid isPermaLink="false">2026-11-21</guid>
 <pubDate>Fri, 20 Nov 2026 13:00:00 +0100</pubDate>
-</item>
-<item>
-<title>Cheapest 3h: Fri 2026-11-20 — 00:30–03:30 at 57.41 €/MWh</title>
-<link>https://github.com/jvanders22/spain-negative-price-alert</link>
-<description>0 of 96 quarter-hours ≤ €0 (0 negative), 0 ≤ €10. Min 56.74 at 01:45, mean 141.71, max 300.00 €/MWh. Cheapest 3h 00:30–03:30. Prices: OMIE (omie.es), day-ahead market, Spain zone. Wholesale prices, not your retail bill.</description>
-<guid isPermaLink="false">2026-11-20</guid>
-<pubDate>Thu, 19 Nov 2026 13:00:00 +0100</pubDate>
 </item>
 </channel>
 </rss>
