@@ -3,8 +3,8 @@
   "units": "EUR/MWh",
   "timezone": "Europe/Madrid",
   "attribution": "Prices: OMIE (omie.es), day-ahead market, Spain zone. Wholesale prices, not your retail bill.",
-  "date": "2026-12-21",
-  "weekday": "Mon",
+  "date": "2026-12-22",
+  "weekday": "Tue",
   "n_periods": 96,
   "mtu_min": 15,
   "n_le0": 0,
@@ -14,18 +14,18 @@
   "le0_windows": [],
   "neg_windows": [],
   "cheap_windows": [],
-  "min_price": 106.93,
-  "min_time": "03:30",
-  "max_price": 170.69,
-  "max_time": "08:30",
-  "mean_price": 145.78,
-  "midday_mean": 151.1,
-  "evening_mean": 165.56,
-  "evening_minus_midday": 14.46,
+  "min_price": 57.57,
+  "min_time": "13:45",
+  "max_price": 190.66,
+  "max_time": "21:00",
+  "mean_price": 116.95,
+  "midday_mean": 88.44,
+  "evening_mean": 173.53,
+  "evening_minus_midday": 85.09,
   "cheapest_3h": {
-    "start": "02:00",
-    "end": "05:00",
-    "mean": 110.72
+    "start": "12:30",
+    "end": "15:30",
+    "mean": 58.63
   },
   "is_alert": false,
   "ytd_zero_days": 160,
@@ -34,104 +34,104 @@
   "hourly": [
     {
       "hour": "00:00",
-      "mean": 145.92
+      "mean": 124.08
     },
     {
       "hour": "01:00",
-      "mean": 117.02
+      "mean": 99.68
     },
     {
       "hour": "02:00",
-      "mean": 111.77
+      "mean": 94.52
     },
     {
       "hour": "03:00",
-      "mean": 108.65
+      "mean": 95.58
     },
     {
       "hour": "04:00",
-      "mean": 111.75
+      "mean": 87.47
     },
     {
       "hour": "05:00",
-      "mean": 117.17
+      "mean": 95.75
     },
     {
       "hour": "06:00",
-      "mean": 121.59
+      "mean": 98.73
     },
     {
       "hour": "07:00",
-      "mean": 156.36
+      "mean": 117.16
     },
     {
       "hour": "08:00",
-      "mean": 169.16
+      "mean": 146.3
     },
     {
       "hour": "09:00",
-      "mean": 166.94
+      "mean": 131.14
     },
     {
       "hour": "10:00",
-      "mean": 163.56
+      "mean": 109.66
     },
     {
       "hour": "11:00",
-      "mean": 157.0
+      "mean": 85.28
     },
     {
       "hour": "12:00",
-      "mean": 143.06
+      "mean": 65.62
     },
     {
       "hour": "13:00",
-      "mean": 142.71
+      "mean": 57.78
     },
     {
       "hour": "14:00",
-      "mean": 135.69
+      "mean": 57.62
     },
     {
       "hour": "15:00",
-      "mean": 142.63
+      "mean": 67.44
     },
     {
       "hour": "16:00",
-      "mean": 158.92
+      "mean": 110.34
     },
     {
       "hour": "17:00",
-      "mean": 165.23
+      "mean": 153.78
     },
     {
       "hour": "18:00",
-      "mean": 167.4
+      "mean": 163.05
     },
     {
       "hour": "19:00",
-      "mean": 166.67
+      "mean": 166.16
     },
     {
       "hour": "20:00",
-      "mean": 168.81
+      "mean": 181.97
     },
     {
       "hour": "21:00",
-      "mean": 166.33
+      "mean": 182.16
     },
     {
       "hour": "22:00",
-      "mean": 160.43
+      "mean": 163.83
     },
     {
       "hour": "23:00",
-      "mean": 133.88
+      "mean": 151.76
     }
   ],
   "source": {
-    "file": "marginalpdbc_20261221.1",
+    "file": "marginalpdbc_20261222.1",
     "version": 1,
-    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261221.1"
+    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261222.1"
   }
 }
