@@ -88,8 +88,8 @@
       },
       "takeaway": "Cheapest wholesale 3h: 12:45–15:45 (61.28 €/MWh); cheapest estimated 2.0TD 3h: 12:45–15:45 (0.149 €/kWh): the same window, all in P3 (valle).",
       "pvpc": {
-        "available": false,
-        "mean_eur_kwh": null,
+        "available": true,
+        "mean_eur_kwh": 0.167668,
         "note": "PVPC = regulated 2.0TD price (ESIOS archive 70, field PCB) in €/kWh BEFORE taxes, as published; context only, not comparable 1:1 with the after-tax estimate."
       },
       "hourly": [
@@ -100,7 +100,7 @@
           "period": "P3",
           "omie_eur_mwh": 147.5,
           "estimate_eur_kwh": 0.275828,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.20799
         },
         {
           "ts_utc": "2026-12-25T00:00:00Z",
@@ -109,7 +109,7 @@
           "period": "P3",
           "omie_eur_mwh": 123.16,
           "estimate_eur_kwh": 0.239918,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.18495
         },
         {
           "ts_utc": "2026-12-25T01:00:00Z",
@@ -118,7 +118,7 @@
           "period": "P3",
           "omie_eur_mwh": 119.46,
           "estimate_eur_kwh": 0.234459,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.18528
         },
         {
           "ts_utc": "2026-12-25T02:00:00Z",
@@ -127,7 +127,7 @@
           "period": "P3",
           "omie_eur_mwh": 111.35,
           "estimate_eur_kwh": 0.222494,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.17941
         },
         {
           "ts_utc": "2026-12-25T03:00:00Z",
@@ -136,7 +136,7 @@
           "period": "P3",
           "omie_eur_mwh": 100.43,
           "estimate_eur_kwh": 0.206386,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.16981
         },
         {
           "ts_utc": "2026-12-25T04:00:00Z",
@@ -145,7 +145,7 @@
           "period": "P3",
           "omie_eur_mwh": 100.66,
           "estimate_eur_kwh": 0.206722,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.1699
         },
         {
           "ts_utc": "2026-12-25T05:00:00Z",
@@ -154,7 +154,7 @@
           "period": "P3",
           "omie_eur_mwh": 106.47,
           "estimate_eur_kwh": 0.21529,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.17466
         },
         {
           "ts_utc": "2026-12-25T06:00:00Z",
@@ -163,7 +163,7 @@
           "period": "P3",
           "omie_eur_mwh": 111.47,
           "estimate_eur_kwh": 0.222671,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.17716
         },
         {
           "ts_utc": "2026-12-25T07:00:00Z",
@@ -172,7 +172,7 @@
           "period": "P3",
           "omie_eur_mwh": 121.59,
           "estimate_eur_kwh": 0.237605,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.184
         },
         {
           "ts_utc": "2026-12-25T08:00:00Z",
@@ -181,7 +181,7 @@
           "period": "P3",
           "omie_eur_mwh": 98.3,
           "estimate_eur_kwh": 0.203251,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.1536
         },
         {
           "ts_utc": "2026-12-25T09:00:00Z",
@@ -190,7 +190,7 @@
           "period": "P3",
           "omie_eur_mwh": 85.97,
           "estimate_eur_kwh": 0.185045,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.13346
         },
         {
           "ts_utc": "2026-12-25T10:00:00Z",
@@ -199,7 +199,7 @@
           "period": "P3",
           "omie_eur_mwh": 62.5,
           "estimate_eur_kwh": 0.15043,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.10353
         },
         {
           "ts_utc": "2026-12-25T11:00:00Z",
@@ -208,7 +208,7 @@
           "period": "P3",
           "omie_eur_mwh": 64.5,
           "estimate_eur_kwh": 0.153373,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.10375
         },
         {
           "ts_utc": "2026-12-25T12:00:00Z",
@@ -217,7 +217,7 @@
           "period": "P3",
           "omie_eur_mwh": 69.06,
           "estimate_eur_kwh": 0.160108,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.1067
         },
         {
           "ts_utc": "2026-12-25T13:00:00Z",
@@ -226,7 +226,7 @@
           "period": "P3",
           "omie_eur_mwh": 57.5,
           "estimate_eur_kwh": 0.143053,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.09497
         },
         {
           "ts_utc": "2026-12-25T14:00:00Z",
@@ -235,7 +235,7 @@
           "period": "P3",
           "omie_eur_mwh": 60.91,
           "estimate_eur_kwh": 0.148087,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.10014
         },
         {
           "ts_utc": "2026-12-25T15:00:00Z",
@@ -244,7 +244,7 @@
           "period": "P3",
           "omie_eur_mwh": 97.68,
           "estimate_eur_kwh": 0.202325,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.14063
         },
         {
           "ts_utc": "2026-12-25T16:00:00Z",
@@ -253,7 +253,7 @@
           "period": "P3",
           "omie_eur_mwh": 145.25,
           "estimate_eur_kwh": 0.272519,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.19482
         },
         {
           "ts_utc": "2026-12-25T17:00:00Z",
@@ -262,7 +262,7 @@
           "period": "P3",
           "omie_eur_mwh": 153.29,
           "estimate_eur_kwh": 0.284381,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.20904
         },
         {
           "ts_utc": "2026-12-25T18:00:00Z",
@@ -271,7 +271,7 @@
           "period": "P3",
           "omie_eur_mwh": 150.68,
           "estimate_eur_kwh": 0.280523,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21078
         },
         {
           "ts_utc": "2026-12-25T19:00:00Z",
@@ -280,7 +280,7 @@
           "period": "P3",
           "omie_eur_mwh": 151.49,
           "estimate_eur_kwh": 0.281718,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21058
         },
         {
           "ts_utc": "2026-12-25T20:00:00Z",
@@ -289,7 +289,7 @@
           "period": "P3",
           "omie_eur_mwh": 158.75,
           "estimate_eur_kwh": 0.292429,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21332
         },
         {
           "ts_utc": "2026-12-25T21:00:00Z",
@@ -298,7 +298,7 @@
           "period": "P3",
           "omie_eur_mwh": 158.37,
           "estimate_eur_kwh": 0.291872,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21133
         },
         {
           "ts_utc": "2026-12-25T22:00:00Z",
@@ -307,7 +307,7 @@
           "period": "P3",
           "omie_eur_mwh": 150.88,
           "estimate_eur_kwh": 0.280811,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.20423
         }
       ],
       "formula": "energy = (omie + adjustment_services + capacity_payment) / 1000 × (1 + loss_factor) + retailer_margin / 1000; pre_tax = energy + peaje + cargo; iee = pre_tax × IEE; estimate = (pre_tax + iee) × (1 + IVA)",
@@ -489,8 +489,8 @@
       },
       "takeaway": "Cheapest wholesale 3h: 12:45–15:45 (61.28 €/MWh); cheapest estimated 3.0TD 3h: 12:45–15:45 (0.148 €/kWh): the same window, all in P6.",
       "pvpc": {
-        "available": false,
-        "mean_eur_kwh": null,
+        "available": true,
+        "mean_eur_kwh": 0.167668,
         "note": "PVPC = regulated 2.0TD price (ESIOS archive 70, field PCB) in €/kWh BEFORE taxes, as published; context only, not comparable 1:1 with the after-tax estimate."
       },
       "hourly": [
@@ -501,7 +501,7 @@
           "period": "P6",
           "omie_eur_mwh": 147.5,
           "estimate_eur_kwh": 0.275327,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.20799
         },
         {
           "ts_utc": "2026-12-25T00:00:00Z",
@@ -510,7 +510,7 @@
           "period": "P6",
           "omie_eur_mwh": 123.16,
           "estimate_eur_kwh": 0.239416,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.18495
         },
         {
           "ts_utc": "2026-12-25T01:00:00Z",
@@ -519,7 +519,7 @@
           "period": "P6",
           "omie_eur_mwh": 119.46,
           "estimate_eur_kwh": 0.233958,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.18528
         },
         {
           "ts_utc": "2026-12-25T02:00:00Z",
@@ -528,7 +528,7 @@
           "period": "P6",
           "omie_eur_mwh": 111.35,
           "estimate_eur_kwh": 0.221992,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.17941
         },
         {
           "ts_utc": "2026-12-25T03:00:00Z",
@@ -537,7 +537,7 @@
           "period": "P6",
           "omie_eur_mwh": 100.43,
           "estimate_eur_kwh": 0.205885,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.16981
         },
         {
           "ts_utc": "2026-12-25T04:00:00Z",
@@ -546,7 +546,7 @@
           "period": "P6",
           "omie_eur_mwh": 100.66,
           "estimate_eur_kwh": 0.206221,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.1699
         },
         {
           "ts_utc": "2026-12-25T05:00:00Z",
@@ -555,7 +555,7 @@
           "period": "P6",
           "omie_eur_mwh": 106.47,
           "estimate_eur_kwh": 0.214789,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.17466
         },
         {
           "ts_utc": "2026-12-25T06:00:00Z",
@@ -564,7 +564,7 @@
           "period": "P6",
           "omie_eur_mwh": 111.47,
           "estimate_eur_kwh": 0.22217,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.17716
         },
         {
           "ts_utc": "2026-12-25T07:00:00Z",
@@ -573,7 +573,7 @@
           "period": "P6",
           "omie_eur_mwh": 121.59,
           "estimate_eur_kwh": 0.237104,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.184
         },
         {
           "ts_utc": "2026-12-25T08:00:00Z",
@@ -582,7 +582,7 @@
           "period": "P6",
           "omie_eur_mwh": 98.3,
           "estimate_eur_kwh": 0.20275,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.1536
         },
         {
           "ts_utc": "2026-12-25T09:00:00Z",
@@ -591,7 +591,7 @@
           "period": "P6",
           "omie_eur_mwh": 85.97,
           "estimate_eur_kwh": 0.184544,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.13346
         },
         {
           "ts_utc": "2026-12-25T10:00:00Z",
@@ -600,7 +600,7 @@
           "period": "P6",
           "omie_eur_mwh": 62.5,
           "estimate_eur_kwh": 0.149928,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.10353
         },
         {
           "ts_utc": "2026-12-25T11:00:00Z",
@@ -609,7 +609,7 @@
           "period": "P6",
           "omie_eur_mwh": 64.5,
           "estimate_eur_kwh": 0.152872,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.10375
         },
         {
           "ts_utc": "2026-12-25T12:00:00Z",
@@ -618,7 +618,7 @@
           "period": "P6",
           "omie_eur_mwh": 69.06,
           "estimate_eur_kwh": 0.159607,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.1067
         },
         {
           "ts_utc": "2026-12-25T13:00:00Z",
@@ -627,7 +627,7 @@
           "period": "P6",
           "omie_eur_mwh": 57.5,
           "estimate_eur_kwh": 0.142552,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.09497
         },
         {
           "ts_utc": "2026-12-25T14:00:00Z",
@@ -636,7 +636,7 @@
           "period": "P6",
           "omie_eur_mwh": 60.91,
           "estimate_eur_kwh": 0.147586,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.10014
         },
         {
           "ts_utc": "2026-12-25T15:00:00Z",
@@ -645,7 +645,7 @@
           "period": "P6",
           "omie_eur_mwh": 97.68,
           "estimate_eur_kwh": 0.201824,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.14063
         },
         {
           "ts_utc": "2026-12-25T16:00:00Z",
@@ -654,7 +654,7 @@
           "period": "P6",
           "omie_eur_mwh": 145.25,
           "estimate_eur_kwh": 0.272018,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.19482
         },
         {
           "ts_utc": "2026-12-25T17:00:00Z",
@@ -663,7 +663,7 @@
           "period": "P6",
           "omie_eur_mwh": 153.29,
           "estimate_eur_kwh": 0.28388,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.20904
         },
         {
           "ts_utc": "2026-12-25T18:00:00Z",
@@ -672,7 +672,7 @@
           "period": "P6",
           "omie_eur_mwh": 150.68,
           "estimate_eur_kwh": 0.280022,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21078
         },
         {
           "ts_utc": "2026-12-25T19:00:00Z",
@@ -681,7 +681,7 @@
           "period": "P6",
           "omie_eur_mwh": 151.49,
           "estimate_eur_kwh": 0.281217,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21058
         },
         {
           "ts_utc": "2026-12-25T20:00:00Z",
@@ -690,7 +690,7 @@
           "period": "P6",
           "omie_eur_mwh": 158.75,
           "estimate_eur_kwh": 0.291928,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21332
         },
         {
           "ts_utc": "2026-12-25T21:00:00Z",
@@ -699,7 +699,7 @@
           "period": "P6",
           "omie_eur_mwh": 158.37,
           "estimate_eur_kwh": 0.291371,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.21133
         },
         {
           "ts_utc": "2026-12-25T22:00:00Z",
@@ -708,7 +708,7 @@
           "period": "P6",
           "omie_eur_mwh": 150.88,
           "estimate_eur_kwh": 0.28031,
-          "pvpc_eur_kwh": null
+          "pvpc_eur_kwh": 0.20423
         }
       ],
       "formula": "energy = (omie + adjustment_services + capacity_payment) / 1000 × (1 + loss_factor) + retailer_margin / 1000; pre_tax = energy + peaje + cargo; iee = pre_tax × IEE; estimate = (pre_tax + iee) × (1 + IVA)",
