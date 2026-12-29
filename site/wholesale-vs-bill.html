@@ -58,28 +58,28 @@ and at weekends (all valle) the two line up.</p>
 2026 is indexed to a basket of futures and the rest to the day-ahead and intraday markets, so a €0
 wholesale hour moves a PVPC bill less than it moves an indexed free-market contract.</p>
 <h2>Worked example</h2>
-<p>Computed from the OMIE prices for Tue 2026-12-29 with the
+<p>Computed from the OMIE prices for Wed 2026-12-30 with the
 default assumptions; €/kWh unless stated. The first two columns are that day's cheapest and most
 expensive wholesale periods as they actually fall; the last three put the same cheapest wholesale price
 into each 2.0TD period, which is what a working weekday does to it.</p>
 <table>
-<tr><th>2.0TD, per kWh</th><th>2026-12-29 11:45, cheapest wholesale</th><th>2026-12-29 17:45, dearest wholesale</th><th>same 61.55 €/MWh in a weekday valle hour</th><th>same 61.55 €/MWh in a weekday llano hour</th><th>same 61.55 €/MWh in a weekday punta hour</th></tr>
-<tr><th>2.0TD period</th><td>P1 (punta)</td><td>P2 (llano)</td><td>P3 (valle)</td><td>P2 (llano)</td><td>P1 (punta)</td></tr>
-<tr><th>OMIE day-ahead, €/MWh</th><td>61.55</td><td>235.03</td><td>61.55</td><td>61.55</td><td>61.55</td></tr>
-<tr><th>OMIE day-ahead</th><td>0.061550</td><td>0.235030</td><td>0.061550</td><td>0.061550</td><td>0.061550</td></tr>
+<tr><th>2.0TD, per kWh</th><th>2026-12-30 12:45, cheapest wholesale</th><th>2026-12-30 00:00, dearest wholesale</th><th>same 120.00 €/MWh in a weekday valle hour</th><th>same 120.00 €/MWh in a weekday llano hour</th><th>same 120.00 €/MWh in a weekday punta hour</th></tr>
+<tr><th>2.0TD period</th><td>P1 (punta)</td><td>P3 (valle)</td><td>P3 (valle)</td><td>P2 (llano)</td><td>P1 (punta)</td></tr>
+<tr><th>OMIE day-ahead, €/MWh</th><td>120.00</td><td>220.00</td><td>120.00</td><td>120.00</td><td>120.00</td></tr>
+<tr><th>OMIE day-ahead</th><td>0.120000</td><td>0.220000</td><td>0.120000</td><td>0.120000</td><td>0.120000</td></tr>
 <tr><th>+ adjustment services (assumed)</th><td>0.028000</td><td>0.028000</td><td>0.028000</td><td>0.028000</td><td>0.028000</td></tr>
-<tr><th>+ capacity payment</th><td>0.000800</td><td>0.000133</td><td>0.000000</td><td>0.000133</td><td>0.000800</td></tr>
-<tr><th>+ losses (16%, assumed) on the three lines above</th><td>0.014456</td><td>0.042106</td><td>0.014328</td><td>0.014349</td><td>0.014456</td></tr>
+<tr><th>+ capacity payment</th><td>0.000800</td><td>0.000000</td><td>0.000000</td><td>0.000133</td><td>0.000800</td></tr>
+<tr><th>+ losses (16%, assumed) on the three lines above</th><td>0.023808</td><td>0.039680</td><td>0.023680</td><td>0.023701</td><td>0.023808</td></tr>
 <tr><th>+ retailer margin (assumed)</th><td>0.010000</td><td>0.010000</td><td>0.010000</td><td>0.010000</td><td>0.010000</td></tr>
-<tr><th>= energy</th><td>0.114806</td><td>0.315269</td><td>0.113878</td><td>0.114032</td><td>0.114806</td></tr>
-<tr><th>+ peaje (network toll)</th><td>0.033261</td><td>0.016409</td><td>0.000077</td><td>0.016409</td><td>0.033261</td></tr>
-<tr><th>+ cargo (system charge)</th><td>0.064292</td><td>0.012858</td><td>0.003215</td><td>0.012858</td><td>0.064292</td></tr>
-<tr><th>= before taxes</th><td>0.212359</td><td>0.344536</td><td>0.117170</td><td>0.143299</td><td>0.212359</td></tr>
-<tr><th>+ electricity tax IEE (5.1127%)</th><td>0.010857</td><td>0.017615</td><td>0.005991</td><td>0.007326</td><td>0.010857</td></tr>
-<tr><th>+ IVA (21%, on top of IEE)</th><td>0.046875</td><td>0.076052</td><td>0.025864</td><td>0.031631</td><td>0.046875</td></tr>
-<tr><th>= estimate, €/kWh</th><td>0.270092</td><td>0.438203</td><td>0.149024</td><td>0.182257</td><td>0.270092</td></tr>
+<tr><th>= energy</th><td>0.182608</td><td>0.297680</td><td>0.181680</td><td>0.181834</td><td>0.182608</td></tr>
+<tr><th>+ peaje (network toll)</th><td>0.033261</td><td>0.000077</td><td>0.000077</td><td>0.016409</td><td>0.033261</td></tr>
+<tr><th>+ cargo (system charge)</th><td>0.064292</td><td>0.003215</td><td>0.003215</td><td>0.012858</td><td>0.064292</td></tr>
+<tr><th>= before taxes</th><td>0.280161</td><td>0.300972</td><td>0.184972</td><td>0.211101</td><td>0.280161</td></tr>
+<tr><th>+ electricity tax IEE (5.1127%)</th><td>0.014324</td><td>0.015388</td><td>0.009457</td><td>0.010793</td><td>0.014324</td></tr>
+<tr><th>+ IVA (21%, on top of IEE)</th><td>0.061842</td><td>0.066436</td><td>0.040830</td><td>0.046598</td><td>0.061842</td></tr>
+<tr><th>= estimate, €/kWh</th><td>0.356327</td><td>0.382795</td><td>0.235259</td><td>0.268492</td><td>0.356327</td></tr>
 </table>
-<p>Cheapest wholesale 3h: 10:45–13:45 (63.63 €/MWh); cheapest estimated 2.0TD 3h: 02:30–05:30 (0.185 €/kWh) because 10:45–13:45 is P1 (punta) (peajes+cargos average 0.0976 €/kWh vs 0.0033 in P3 (valle)); the wholesale window would cost an estimated 0.273 €/kWh.</p>
+<p>Cheapest wholesale 3h: 12:15–15:15 (126.17 €/MWh); cheapest estimated 2.0TD 3h: 14:00–17:00 (0.292 €/kWh) because 12:15–15:15 is P1 (punta)/P2 (llano) (peajes+cargos average 0.0691 €/kWh vs 0.0293 in P2 (llano)); the wholesale window would cost an estimated 0.329 €/kWh.</p>
 <h2>Assumptions</h2>
 <ul>
 <li><code>loss_factor</code> = 0.16. ASSUMPTION. Busbar energy is grossed up for network losses. Default from the median ratio PVPC PMH / OMIE hourly mean = 1.161 over the 36 hours with OMIE &gt; 5 €/MWh on 9–10 Oct 2026 (the ratio includes losses and small market adjustments; official hourly loss coefficients are on ESIOS and need a token).</li>
