@@ -10,6 +10,17 @@
    "start": "20261220T104500Z",
    "status": "CONFIRMED",
    "summary": "Free power 11:45-13:15 (confirmed)"
+  },
+  "free-es-20270101-0915Z@jvanders22.github.io": {
+   "date": "2027-01-01",
+   "description": "Wholesale power in Spain is at or below €0/MWh from 10:15 to 16:15 Madrid time on Fri 01 Jan 2027. Lowest €0.00/MWh, average €0.00/MWh.\nConfirmed: OMIE day-ahead market result, published around 13:00 Madrid time the day before.\nPVPC (regulated 2.0TD tariff): period P3 valle. The PVPC price is added when REE publishes it, around 20:15 the evening before.\nGood hours to run the dishwasher or washing machine, charge an EV or heat water.\nWholesale price, not your retail bill.\nSource: OMIE (omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/calendar/",
+   "end": "20270101T151500Z",
+   "hash": "3e56df146c1904d3",
+   "seq": 0,
+   "stamp": "20261231T120000Z",
+   "start": "20270101T091500Z",
+   "status": "CONFIRMED",
+   "summary": "Free power 10:15-16:15 (confirmed)"
   }
  },
  "es-cheap": {
@@ -78,6 +89,17 @@
    "start": "20261231T100000Z",
    "status": "CONFIRMED",
    "summary": "Cheap power ≤ €10 11:00-16:15 (confirmed)"
+  },
+  "cheap-es-20270101-0830Z@jvanders22.github.io": {
+   "date": "2027-01-01",
+   "description": "Wholesale power in Spain is at or below €10/MWh from 09:30 to 17:15 Madrid time on Fri 01 Jan 2027. Lowest €0.00/MWh, average €0.62/MWh.\nConfirmed: OMIE day-ahead market result, published around 13:00 Madrid time the day before.\nPVPC (regulated 2.0TD tariff): period P3 valle. The PVPC price is added when REE publishes it, around 20:15 the evening before.\nGood hours to run the dishwasher or washing machine, charge an EV or heat water.\nWholesale price, not your retail bill.\nSource: OMIE (omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/calendar/",
+   "end": "20270101T161500Z",
+   "hash": "2dedd95267847cda",
+   "seq": 0,
+   "stamp": "20261231T120000Z",
+   "start": "20270101T083000Z",
+   "status": "CONFIRMED",
+   "summary": "Cheap power ≤ €10 09:30-17:15 (confirmed)"
   }
  },
  "pt": {
@@ -91,6 +113,17 @@
    "start": "20261220T104500Z",
    "status": "CONFIRMED",
    "summary": "Free power 10:45-12:15 (confirmed)"
+  },
+  "free-pt-20270101-0915Z@jvanders22.github.io": {
+   "date": "2027-01-01",
+   "description": "Wholesale power in Portugal is at or below €0/MWh from 09:15 to 15:15 Lisbon time on Fri 01 Jan 2027. Lowest €0.00/MWh, average €0.00/MWh.\nConfirmed: OMIE day-ahead market result, published around 13:00 Madrid time the day before.\nGood hours to run the dishwasher or washing machine, charge an EV or heat water.\nWholesale price, not your retail bill.\nSource: OMIE (omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/calendar/",
+   "end": "20270101T151500Z",
+   "hash": "bd137d034f4dc18b",
+   "seq": 0,
+   "stamp": "20261231T120000Z",
+   "start": "20270101T091500Z",
+   "status": "CONFIRMED",
+   "summary": "Free power 09:15-15:15 (confirmed)"
   }
  },
  "pt-cheap": {
@@ -159,6 +192,17 @@
    "start": "20261231T100000Z",
    "status": "CONFIRMED",
    "summary": "Cheap power ≤ €10 10:00-15:15 (confirmed)"
+  },
+  "cheap-pt-20270101-0830Z@jvanders22.github.io": {
+   "date": "2027-01-01",
+   "description": "Wholesale power in Portugal is at or below €10/MWh from 08:30 to 16:15 Lisbon time on Fri 01 Jan 2027. Lowest €0.00/MWh, average €0.62/MWh.\nConfirmed: OMIE day-ahead market result, published around 13:00 Madrid time the day before.\nGood hours to run the dishwasher or washing machine, charge an EV or heat water.\nWholesale price, not your retail bill.\nSource: OMIE (omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/calendar/",
+   "end": "20270101T161500Z",
+   "hash": "e081d48095242743",
+   "seq": 0,
+   "stamp": "20261231T120000Z",
+   "start": "20270101T083000Z",
+   "status": "CONFIRMED",
+   "summary": "Cheap power ≤ €10 08:30-16:15 (confirmed)"
   }
  }
 }
