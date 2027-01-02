@@ -101,64 +101,65 @@ URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:cheap-es-20270102-2300Z@jvanders22.github.io
-DTSTAMP:20270101T120000Z
-LAST-MODIFIED:20270101T120000Z
+DTSTAMP:20270101T200000Z
+LAST-MODIFIED:20270101T200000Z
 DTSTART:20270101T230000Z
 DTEND:20270102T090000Z
-SEQUENCE:0
+SEQUENCE:1
 STATUS:CONFIRMED
 SUMMARY:Cheap power ≤ €10 00:00-10:00 (confirmed)
 DESCRIPTION:Wholesale power in Spain is at or below €10/MWh from 00:00 to
   10:00 Madrid time on Sat 02 Jan 2027. Lowest €0.00/MWh\, average €2.4
  5/MWh.\nConfirmed: OMIE day-ahead market result\, published around 13:00 M
- adrid time the day before.\nPVPC (regulated 2.0TD tariff): period P3 valle
- . The PVPC price is added when REE publishes it\, around 20:15 the evening
-  before.\nGood hours to run the dishwasher or washing machine\, charge an 
- EV or heat water.\nWholesale price\, not your retail bill.\nSource: OMIE (
- omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/ca
- lendar/
+ adrid time the day before.\nPVPC (regulated 2.0TD tariff): about 10.8 c/kW
+ h in these hours\, period P3 valle (00:00–10:00). Grid tolls and charges
+  still apply\, so retail power is never free\; it is just at its cheapest.
+ \nGood hours to run the dishwasher or washing machine\, charge an EV or he
+ at water.\nWholesale price\, not your retail bill.\nSource: OMIE (omie.es)
+ . More: https://jvanders22.github.io/spain-negative-price-alert/calendar/
 TRANSP:TRANSPARENT
 URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:cheap-es-20270102-0945Z@jvanders22.github.io
-DTSTAMP:20270101T120000Z
-LAST-MODIFIED:20270101T120000Z
+DTSTAMP:20270101T200000Z
+LAST-MODIFIED:20270101T200000Z
 DTSTART:20270102T094500Z
 DTEND:20270102T100000Z
-SEQUENCE:0
+SEQUENCE:1
 STATUS:CONFIRMED
 SUMMARY:Cheap power ≤ €10 10:45-11:00 (confirmed)
 DESCRIPTION:Wholesale power in Spain is at or below €10/MWh from 10:45 to
   11:00 Madrid time on Sat 02 Jan 2027. Lowest €10.00/MWh\, average €10
  .00/MWh.\nConfirmed: OMIE day-ahead market result\, published around 13:00
-  Madrid time the day before.\nPVPC (regulated 2.0TD tariff): period P3 val
- le. The PVPC price is added when REE publishes it\, around 20:15 the eveni
- ng before.\nGood hours to run the dishwasher or washing machine\, charge a
- n EV or heat water.\nWholesale price\, not your retail bill.\nSource: OMIE
-  (omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/
- calendar/
+  Madrid time the day before.\nPVPC (regulated 2.0TD tariff): about 10.6 c/
+ kWh in these hours\, period P3 valle (10:45–11:00). Grid tolls and charg
+ es still apply\, so retail power is never free\; it is just at its cheapes
+ t.\nGood hours to run the dishwasher or washing machine\, charge an EV or 
+ heat water.\nWholesale price\, not your retail bill.\nSource: OMIE (omie.e
+ s). More: https://jvanders22.github.io/spain-negative-price-alert/calendar
+ /
 TRANSP:TRANSPARENT
 URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:cheap-es-20270102-1030Z@jvanders22.github.io
-DTSTAMP:20270101T120000Z
-LAST-MODIFIED:20270101T120000Z
+DTSTAMP:20270101T200000Z
+LAST-MODIFIED:20270101T200000Z
 DTSTART:20270102T103000Z
 DTEND:20270102T131500Z
-SEQUENCE:0
+SEQUENCE:1
 STATUS:CONFIRMED
 SUMMARY:Cheap power ≤ €10 11:30-14:15 (confirmed)
 DESCRIPTION:Wholesale power in Spain is at or below €10/MWh from 11:30 to
   14:15 Madrid time on Sat 02 Jan 2027. Lowest €8.74/MWh\, average €9.4
  9/MWh.\nConfirmed: OMIE day-ahead market result\, published around 13:00 M
- adrid time the day before.\nPVPC (regulated 2.0TD tariff): period P3 valle
- . The PVPC price is added when REE publishes it\, around 20:15 the evening
-  before.\nGood hours to run the dishwasher or washing machine\, charge an 
- EV or heat water.\nWholesale price\, not your retail bill.\nSource: OMIE (
- omie.es). More: https://jvanders22.github.io/spain-negative-price-alert/ca
- lendar/
+ adrid time the day before.\nPVPC (regulated 2.0TD tariff): about 9.4 c/kWh
+  in these hours\, period P3 valle (11:30–14:15). Grid tolls and charges 
+ still apply\, so retail power is never free\; it is just at its cheapest.\
+ nGood hours to run the dishwasher or washing machine\, charge an EV or hea
+ t water.\nWholesale price\, not your retail bill.\nSource: OMIE (omie.es).
+  More: https://jvanders22.github.io/spain-negative-price-alert/calendar/
 TRANSP:TRANSPARENT
 URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
 END:VEVENT
