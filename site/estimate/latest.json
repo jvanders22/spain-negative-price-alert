@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "label": "estimate",
-  "date": "2027-01-02",
+  "date": "2027-01-03",
   "available": false,
   "reason": "tariff tables cover 2026-01-01..2026-12-31 only"
 }

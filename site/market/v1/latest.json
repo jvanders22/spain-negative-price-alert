@@ -2,496 +2,496 @@
   "schema_version": 1,
   "market": "OMIE day-ahead",
   "bidding_zone": "ES",
-  "delivery_date": "2027-01-02",
+  "delivery_date": "2027-01-03",
   "timezone": "Europe/Madrid",
   "units": "EUR/MWh",
-  "check_for_next_delivery_at_utc": "2027-01-02T15:00:00Z",
+  "check_for_next_delivery_at_utc": "2027-01-03T15:00:00Z",
   "source": {
-    "file": "marginalpdbc_20270102.1",
+    "file": "marginalpdbc_20270103.1",
     "version": 1,
-    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20270102.1"
+    "url": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20270103.1"
   },
   "period_count": 96,
   "periods": [
     {
-      "start_utc": "2027-01-01T23:00:00Z",
+      "start_utc": "2027-01-02T23:00:00Z",
       "minutes": 15,
-      "price": 2.99
+      "price": 50.0
     },
     {
-      "start_utc": "2027-01-01T23:15:00Z",
+      "start_utc": "2027-01-02T23:15:00Z",
       "minutes": 15,
-      "price": 1.14
+      "price": 45.89
     },
     {
-      "start_utc": "2027-01-01T23:30:00Z",
+      "start_utc": "2027-01-02T23:30:00Z",
       "minutes": 15,
-      "price": 1.0
+      "price": 41.26
     },
     {
-      "start_utc": "2027-01-01T23:45:00Z",
+      "start_utc": "2027-01-02T23:45:00Z",
       "minutes": 15,
-      "price": 0.01
+      "price": 40.0
     },
     {
-      "start_utc": "2027-01-02T00:00:00Z",
+      "start_utc": "2027-01-03T00:00:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 35.33
     },
     {
-      "start_utc": "2027-01-02T00:15:00Z",
+      "start_utc": "2027-01-03T00:15:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 33.88
     },
     {
-      "start_utc": "2027-01-02T00:30:00Z",
+      "start_utc": "2027-01-03T00:30:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 32.94
     },
     {
-      "start_utc": "2027-01-02T00:45:00Z",
+      "start_utc": "2027-01-03T00:45:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 32.0
     },
     {
-      "start_utc": "2027-01-02T01:00:00Z",
+      "start_utc": "2027-01-03T01:00:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 32.0
     },
     {
-      "start_utc": "2027-01-02T01:15:00Z",
+      "start_utc": "2027-01-03T01:15:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 31.88
     },
     {
-      "start_utc": "2027-01-02T01:30:00Z",
+      "start_utc": "2027-01-03T01:30:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 30.23
     },
     {
-      "start_utc": "2027-01-02T01:45:00Z",
+      "start_utc": "2027-01-03T01:45:00Z",
       "minutes": 15,
-      "price": 0.0
+      "price": 30.23
     },
     {
-      "start_utc": "2027-01-02T02:00:00Z",
+      "start_utc": "2027-01-03T02:00:00Z",
       "minutes": 15,
-      "price": 1.14
+      "price": 30.23
     },
     {
-      "start_utc": "2027-01-02T02:15:00Z",
+      "start_utc": "2027-01-03T02:15:00Z",
       "minutes": 15,
-      "price": 1.14
+      "price": 30.23
     },
     {
-      "start_utc": "2027-01-02T02:30:00Z",
+      "start_utc": "2027-01-03T02:30:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 30.23
     },
     {
-      "start_utc": "2027-01-02T02:45:00Z",
+      "start_utc": "2027-01-03T02:45:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 30.23
     },
     {
-      "start_utc": "2027-01-02T03:00:00Z",
+      "start_utc": "2027-01-03T03:00:00Z",
       "minutes": 15,
-      "price": 1.14
+      "price": 30.23
     },
     {
-      "start_utc": "2027-01-02T03:15:00Z",
+      "start_utc": "2027-01-03T03:15:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 31.77
     },
     {
-      "start_utc": "2027-01-02T03:30:00Z",
+      "start_utc": "2027-01-03T03:30:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 31.88
     },
     {
-      "start_utc": "2027-01-02T03:45:00Z",
+      "start_utc": "2027-01-03T03:45:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 31.99
     },
     {
-      "start_utc": "2027-01-02T04:00:00Z",
+      "start_utc": "2027-01-03T04:00:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 31.99
     },
     {
-      "start_utc": "2027-01-02T04:15:00Z",
+      "start_utc": "2027-01-03T04:15:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 32.0
     },
     {
-      "start_utc": "2027-01-02T04:30:00Z",
+      "start_utc": "2027-01-03T04:30:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 32.0
     },
     {
-      "start_utc": "2027-01-02T04:45:00Z",
+      "start_utc": "2027-01-03T04:45:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 32.94
     },
     {
-      "start_utc": "2027-01-02T05:00:00Z",
+      "start_utc": "2027-01-03T05:00:00Z",
       "minutes": 15,
-      "price": 1.12
+      "price": 33.58
     },
     {
-      "start_utc": "2027-01-02T05:15:00Z",
+      "start_utc": "2027-01-03T05:15:00Z",
       "minutes": 15,
-      "price": 1.14
+      "price": 33.88
     },
     {
-      "start_utc": "2027-01-02T05:30:00Z",
+      "start_utc": "2027-01-03T05:30:00Z",
       "minutes": 15,
-      "price": 1.14
+      "price": 35.16
     },
     {
-      "start_utc": "2027-01-02T05:45:00Z",
+      "start_utc": "2027-01-03T05:45:00Z",
       "minutes": 15,
-      "price": 2.99
+      "price": 36.7
     },
     {
-      "start_utc": "2027-01-02T06:00:00Z",
+      "start_utc": "2027-01-03T06:00:00Z",
       "minutes": 15,
-      "price": 2.99
+      "price": 36.74
     },
     {
-      "start_utc": "2027-01-02T06:15:00Z",
+      "start_utc": "2027-01-03T06:15:00Z",
       "minutes": 15,
-      "price": 3.44
+      "price": 37.64
     },
     {
-      "start_utc": "2027-01-02T06:30:00Z",
+      "start_utc": "2027-01-03T06:30:00Z",
       "minutes": 15,
-      "price": 3.44
+      "price": 41.26
     },
     {
-      "start_utc": "2027-01-02T06:45:00Z",
+      "start_utc": "2027-01-03T06:45:00Z",
       "minutes": 15,
-      "price": 3.44
+      "price": 49.5
     },
     {
-      "start_utc": "2027-01-02T07:00:00Z",
+      "start_utc": "2027-01-03T07:00:00Z",
       "minutes": 15,
-      "price": 5.0
+      "price": 51.4
     },
     {
-      "start_utc": "2027-01-02T07:15:00Z",
+      "start_utc": "2027-01-03T07:15:00Z",
       "minutes": 15,
-      "price": 5.85
+      "price": 55.2
     },
     {
-      "start_utc": "2027-01-02T07:30:00Z",
+      "start_utc": "2027-01-03T07:30:00Z",
       "minutes": 15,
-      "price": 5.85
+      "price": 60.0
     },
     {
-      "start_utc": "2027-01-02T07:45:00Z",
+      "start_utc": "2027-01-03T07:45:00Z",
       "minutes": 15,
-      "price": 5.85
+      "price": 55.2
     },
     {
-      "start_utc": "2027-01-02T08:00:00Z",
+      "start_utc": "2027-01-03T08:00:00Z",
       "minutes": 15,
-      "price": 8.74
+      "price": 54.69
     },
     {
-      "start_utc": "2027-01-02T08:15:00Z",
+      "start_utc": "2027-01-03T08:15:00Z",
       "minutes": 15,
-      "price": 9.87
+      "price": 40.3
     },
     {
-      "start_utc": "2027-01-02T08:30:00Z",
+      "start_utc": "2027-01-03T08:30:00Z",
       "minutes": 15,
-      "price": 9.87
+      "price": 33.58
     },
     {
-      "start_utc": "2027-01-02T08:45:00Z",
+      "start_utc": "2027-01-03T08:45:00Z",
       "minutes": 15,
-      "price": 8.74
+      "price": 30.2
     },
     {
-      "start_utc": "2027-01-02T09:00:00Z",
+      "start_utc": "2027-01-03T09:00:00Z",
       "minutes": 15,
-      "price": 19.58
+      "price": 32.0
     },
     {
-      "start_utc": "2027-01-02T09:15:00Z",
+      "start_utc": "2027-01-03T09:15:00Z",
       "minutes": 15,
-      "price": 15.0
+      "price": 30.2
     },
     {
-      "start_utc": "2027-01-02T09:30:00Z",
+      "start_utc": "2027-01-03T09:30:00Z",
       "minutes": 15,
-      "price": 12.96
+      "price": 23.79
     },
     {
-      "start_utc": "2027-01-02T09:45:00Z",
+      "start_utc": "2027-01-03T09:45:00Z",
       "minutes": 15,
-      "price": 10.0
+      "price": 20.0
     },
     {
-      "start_utc": "2027-01-02T10:00:00Z",
+      "start_utc": "2027-01-03T10:00:00Z",
       "minutes": 15,
-      "price": 12.96
+      "price": 20.0
     },
     {
-      "start_utc": "2027-01-02T10:15:00Z",
-      "minutes": 15,
-      "price": 12.0
-    },
-    {
-      "start_utc": "2027-01-02T10:30:00Z",
-      "minutes": 15,
-      "price": 10.0
-    },
-    {
-      "start_utc": "2027-01-02T10:45:00Z",
-      "minutes": 15,
-      "price": 9.87
-    },
-    {
-      "start_utc": "2027-01-02T11:00:00Z",
-      "minutes": 15,
-      "price": 9.87
-    },
-    {
-      "start_utc": "2027-01-02T11:15:00Z",
-      "minutes": 15,
-      "price": 8.74
-    },
-    {
-      "start_utc": "2027-01-02T11:30:00Z",
-      "minutes": 15,
-      "price": 8.74
-    },
-    {
-      "start_utc": "2027-01-02T11:45:00Z",
-      "minutes": 15,
-      "price": 8.74
-    },
-    {
-      "start_utc": "2027-01-02T12:00:00Z",
-      "minutes": 15,
-      "price": 8.74
-    },
-    {
-      "start_utc": "2027-01-02T12:15:00Z",
-      "minutes": 15,
-      "price": 9.87
-    },
-    {
-      "start_utc": "2027-01-02T12:30:00Z",
-      "minutes": 15,
-      "price": 9.87
-    },
-    {
-      "start_utc": "2027-01-02T12:45:00Z",
-      "minutes": 15,
-      "price": 10.0
-    },
-    {
-      "start_utc": "2027-01-02T13:00:00Z",
-      "minutes": 15,
-      "price": 10.0
-    },
-    {
-      "start_utc": "2027-01-02T13:15:00Z",
-      "minutes": 15,
-      "price": 10.5
-    },
-    {
-      "start_utc": "2027-01-02T13:30:00Z",
-      "minutes": 15,
-      "price": 12.0
-    },
-    {
-      "start_utc": "2027-01-02T13:45:00Z",
-      "minutes": 15,
-      "price": 12.0
-    },
-    {
-      "start_utc": "2027-01-02T14:00:00Z",
-      "minutes": 15,
-      "price": 12.96
-    },
-    {
-      "start_utc": "2027-01-02T14:15:00Z",
+      "start_utc": "2027-01-03T10:15:00Z",
       "minutes": 15,
       "price": 15.0
     },
     {
-      "start_utc": "2027-01-02T14:30:00Z",
+      "start_utc": "2027-01-03T10:30:00Z",
       "minutes": 15,
-      "price": 19.79
+      "price": 10.0
     },
     {
-      "start_utc": "2027-01-02T14:45:00Z",
+      "start_utc": "2027-01-03T10:45:00Z",
       "minutes": 15,
-      "price": 22.57
+      "price": 6.0
     },
     {
-      "start_utc": "2027-01-02T15:00:00Z",
+      "start_utc": "2027-01-03T11:00:00Z",
       "minutes": 15,
-      "price": 24.0
+      "price": 5.85
     },
     {
-      "start_utc": "2027-01-02T15:15:00Z",
+      "start_utc": "2027-01-03T11:15:00Z",
       "minutes": 15,
-      "price": 27.71
+      "price": 5.85
     },
     {
-      "start_utc": "2027-01-02T15:30:00Z",
+      "start_utc": "2027-01-03T11:30:00Z",
       "minutes": 15,
-      "price": 30.0
+      "price": 5.85
     },
     {
-      "start_utc": "2027-01-02T15:45:00Z",
+      "start_utc": "2027-01-03T11:45:00Z",
       "minutes": 15,
-      "price": 31.58
+      "price": 5.85
     },
     {
-      "start_utc": "2027-01-02T16:00:00Z",
+      "start_utc": "2027-01-03T12:00:00Z",
       "minutes": 15,
-      "price": 31.58
+      "price": 5.85
     },
     {
-      "start_utc": "2027-01-02T16:15:00Z",
+      "start_utc": "2027-01-03T12:15:00Z",
       "minutes": 15,
-      "price": 35.14
+      "price": 5.99
     },
     {
-      "start_utc": "2027-01-02T16:30:00Z",
+      "start_utc": "2027-01-03T12:30:00Z",
       "minutes": 15,
-      "price": 45.1
+      "price": 6.0
     },
     {
-      "start_utc": "2027-01-02T16:45:00Z",
+      "start_utc": "2027-01-03T12:45:00Z",
+      "minutes": 15,
+      "price": 7.64
+    },
+    {
+      "start_utc": "2027-01-03T13:00:00Z",
+      "minutes": 15,
+      "price": 15.99
+    },
+    {
+      "start_utc": "2027-01-03T13:15:00Z",
+      "minutes": 15,
+      "price": 17.52
+    },
+    {
+      "start_utc": "2027-01-03T13:30:00Z",
+      "minutes": 15,
+      "price": 18.65
+    },
+    {
+      "start_utc": "2027-01-03T13:45:00Z",
+      "minutes": 15,
+      "price": 18.65
+    },
+    {
+      "start_utc": "2027-01-03T14:00:00Z",
+      "minutes": 15,
+      "price": 18.65
+    },
+    {
+      "start_utc": "2027-01-03T14:15:00Z",
+      "minutes": 15,
+      "price": 18.65
+    },
+    {
+      "start_utc": "2027-01-03T14:30:00Z",
+      "minutes": 15,
+      "price": 18.65
+    },
+    {
+      "start_utc": "2027-01-03T14:45:00Z",
+      "minutes": 15,
+      "price": 20.0
+    },
+    {
+      "start_utc": "2027-01-03T15:00:00Z",
+      "minutes": 15,
+      "price": 15.0
+    },
+    {
+      "start_utc": "2027-01-03T15:15:00Z",
+      "minutes": 15,
+      "price": 20.0
+    },
+    {
+      "start_utc": "2027-01-03T15:30:00Z",
+      "minutes": 15,
+      "price": 30.2
+    },
+    {
+      "start_utc": "2027-01-03T15:45:00Z",
+      "minutes": 15,
+      "price": 41.26
+    },
+    {
+      "start_utc": "2027-01-03T16:00:00Z",
+      "minutes": 15,
+      "price": 41.26
+    },
+    {
+      "start_utc": "2027-01-03T16:15:00Z",
       "minutes": 15,
       "price": 55.0
     },
     {
-      "start_utc": "2027-01-02T17:00:00Z",
-      "minutes": 15,
-      "price": 64.54
-    },
-    {
-      "start_utc": "2027-01-02T17:15:00Z",
+      "start_utc": "2027-01-03T16:30:00Z",
       "minutes": 15,
       "price": 70.0
     },
     {
-      "start_utc": "2027-01-02T17:30:00Z",
+      "start_utc": "2027-01-03T16:45:00Z",
       "minutes": 15,
-      "price": 71.74
+      "price": 73.58
     },
     {
-      "start_utc": "2027-01-02T17:45:00Z",
-      "minutes": 15,
-      "price": 74.77
-    },
-    {
-      "start_utc": "2027-01-02T18:00:00Z",
-      "minutes": 15,
-      "price": 70.73
-    },
-    {
-      "start_utc": "2027-01-02T18:15:00Z",
-      "minutes": 15,
-      "price": 71.74
-    },
-    {
-      "start_utc": "2027-01-02T18:30:00Z",
-      "minutes": 15,
-      "price": 74.77
-    },
-    {
-      "start_utc": "2027-01-02T18:45:00Z",
-      "minutes": 15,
-      "price": 75.0
-    },
-    {
-      "start_utc": "2027-01-02T19:00:00Z",
-      "minutes": 15,
-      "price": 71.54
-    },
-    {
-      "start_utc": "2027-01-02T19:15:00Z",
+      "start_utc": "2027-01-03T17:00:00Z",
       "minutes": 15,
       "price": 73.84
     },
     {
-      "start_utc": "2027-01-02T19:30:00Z",
+      "start_utc": "2027-01-03T17:15:00Z",
       "minutes": 15,
-      "price": 75.0
+      "price": 75.16
     },
     {
-      "start_utc": "2027-01-02T19:45:00Z",
+      "start_utc": "2027-01-03T17:30:00Z",
       "minutes": 15,
-      "price": 75.0
+      "price": 76.7
     },
     {
-      "start_utc": "2027-01-02T20:00:00Z",
+      "start_utc": "2027-01-03T17:45:00Z",
       "minutes": 15,
-      "price": 75.0
+      "price": 77.5
     },
     {
-      "start_utc": "2027-01-02T20:15:00Z",
+      "start_utc": "2027-01-03T18:00:00Z",
       "minutes": 15,
-      "price": 75.11
+      "price": 72.0
     },
     {
-      "start_utc": "2027-01-02T20:30:00Z",
+      "start_utc": "2027-01-03T18:15:00Z",
       "minutes": 15,
-      "price": 75.11
+      "price": 72.94
     },
     {
-      "start_utc": "2027-01-02T20:45:00Z",
+      "start_utc": "2027-01-03T18:30:00Z",
       "minutes": 15,
-      "price": 73.84
+      "price": 73.67
     },
     {
-      "start_utc": "2027-01-02T21:00:00Z",
+      "start_utc": "2027-01-03T18:45:00Z",
       "minutes": 15,
-      "price": 75.0
+      "price": 73.88
     },
     {
-      "start_utc": "2027-01-02T21:15:00Z",
+      "start_utc": "2027-01-03T19:00:00Z",
       "minutes": 15,
-      "price": 71.74
+      "price": 73.88
     },
     {
-      "start_utc": "2027-01-02T21:30:00Z",
+      "start_utc": "2027-01-03T19:15:00Z",
       "minutes": 15,
-      "price": 70.73
+      "price": 75.16
     },
     {
-      "start_utc": "2027-01-02T21:45:00Z",
+      "start_utc": "2027-01-03T19:30:00Z",
       "minutes": 15,
-      "price": 66.1
+      "price": 76.7
     },
     {
-      "start_utc": "2027-01-02T22:00:00Z",
+      "start_utc": "2027-01-03T19:45:00Z",
       "minutes": 15,
-      "price": 64.06
+      "price": 76.7
     },
     {
-      "start_utc": "2027-01-02T22:15:00Z",
+      "start_utc": "2027-01-03T20:00:00Z",
       "minutes": 15,
-      "price": 50.93
+      "price": 80.0
     },
     {
-      "start_utc": "2027-01-02T22:30:00Z",
+      "start_utc": "2027-01-03T20:15:00Z",
       "minutes": 15,
-      "price": 48.0
+      "price": 80.82
     },
     {
-      "start_utc": "2027-01-02T22:45:00Z",
+      "start_utc": "2027-01-03T20:30:00Z",
       "minutes": 15,
-      "price": 40.64
+      "price": 80.0
+    },
+    {
+      "start_utc": "2027-01-03T20:45:00Z",
+      "minutes": 15,
+      "price": 79.07
+    },
+    {
+      "start_utc": "2027-01-03T21:00:00Z",
+      "minutes": 15,
+      "price": 78.97
+    },
+    {
+      "start_utc": "2027-01-03T21:15:00Z",
+      "minutes": 15,
+      "price": 76.74
+    },
+    {
+      "start_utc": "2027-01-03T21:30:00Z",
+      "minutes": 15,
+      "price": 75.16
+    },
+    {
+      "start_utc": "2027-01-03T21:45:00Z",
+      "minutes": 15,
+      "price": 73.58
+    },
+    {
+      "start_utc": "2027-01-03T22:00:00Z",
+      "minutes": 15,
+      "price": 73.58
+    },
+    {
+      "start_utc": "2027-01-03T22:15:00Z",
+      "minutes": 15,
+      "price": 72.0
+    },
+    {
+      "start_utc": "2027-01-03T22:30:00Z",
+      "minutes": 15,
+      "price": 65.0
+    },
+    {
+      "start_utc": "2027-01-03T22:45:00Z",
+      "minutes": 15,
+      "price": 55.65
     }
   ]
 }

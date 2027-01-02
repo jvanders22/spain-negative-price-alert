@@ -15,25 +15,6 @@ X-PUBLISHED-TTL:PT1H
 URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/pt-che
  ap.ics
 BEGIN:VEVENT
-UID:cheap-pt-20261219-2330Z@jvanders22.github.io
-DTSTAMP:20261219T120000Z
-LAST-MODIFIED:20261219T120000Z
-DTSTART:20261219T233000Z
-DTEND:20261220T160000Z
-SEQUENCE:0
-STATUS:CONFIRMED
-SUMMARY:Cheap power ≤ €10 23:30-16:00 (confirmed)
-DESCRIPTION:Wholesale power in Portugal is at or below €10/MWh from 23:30
-  to 16:00 Lisbon time on Sat 19 Dec 2026. Lowest €0.00/MWh\, average €
- 3.54/MWh.\nConfirmed: OMIE day-ahead market result\, published around 13:0
- 0 Madrid time the day before.\nGood hours to run the dishwasher or washing
-  machine\, charge an EV or heat water.\nWholesale price\, not your retail 
- bill.\nSource: OMIE (omie.es). More: https://jvanders22.github.io/spain-ne
- gative-price-alert/calendar/
-TRANSP:TRANSPARENT
-URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:cheap-pt-20261227-1015Z@jvanders22.github.io
 DTSTAMP:20261226T120000Z
 LAST-MODIFIED:20261226T120000Z
@@ -140,6 +121,25 @@ SUMMARY:Cheap power ≤ €10 10:30-13:15 (confirmed)
 DESCRIPTION:Wholesale power in Portugal is at or below €10/MWh from 10:30
   to 13:15 Lisbon time on Sat 02 Jan 2027. Lowest €8.74/MWh\, average €
  9.49/MWh.\nConfirmed: OMIE day-ahead market result\, published around 13:0
+ 0 Madrid time the day before.\nGood hours to run the dishwasher or washing
+  machine\, charge an EV or heat water.\nWholesale price\, not your retail 
+ bill.\nSource: OMIE (omie.es). More: https://jvanders22.github.io/spain-ne
+ gative-price-alert/calendar/
+TRANSP:TRANSPARENT
+URL:https://jvanders22.github.io/spain-negative-price-alert/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:cheap-pt-20270103-1030Z@jvanders22.github.io
+DTSTAMP:20270102T120000Z
+LAST-MODIFIED:20270102T120000Z
+DTSTART:20270103T103000Z
+DTEND:20270103T130000Z
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Cheap power ≤ €10 10:30-13:00 (confirmed)
+DESCRIPTION:Wholesale power in Portugal is at or below €10/MWh from 10:30
+  to 13:00 Lisbon time on Sun 03 Jan 2027. Lowest €5.85/MWh\, average €
+ 6.49/MWh.\nConfirmed: OMIE day-ahead market result\, published around 13:0
  0 Madrid time the day before.\nGood hours to run the dishwasher or washing
   machine\, charge an EV or heat water.\nWholesale price\, not your retail 
  bill.\nSource: OMIE (omie.es). More: https://jvanders22.github.io/spain-ne
